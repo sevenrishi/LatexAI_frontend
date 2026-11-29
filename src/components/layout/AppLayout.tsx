@@ -26,11 +26,19 @@ import {
   LogOut,
   PlusCircle,
   HelpCircle,
+  type LucideIcon,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { KolomlyIcon, KolomlyLogo } from '@/components/brand'
 
-const NAV_ITEMS = [
+interface NavItem {
+  name: string
+  href: string
+  icon: LucideIcon
+  highlight?: boolean
+}
+
+const NAV_ITEMS: NavItem[] = [
   { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
   { name: 'Profile KB', href: '/profile', icon: User },
   { name: 'Templates', href: '/templates', icon: FileCode2 },
