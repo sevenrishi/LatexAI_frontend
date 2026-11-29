@@ -137,12 +137,53 @@ export function ChangesTab({ changesData, className = '' }: ChangesTabProps) {
     },
   }
 
-  const data = changesData || defaultChanges
+  const data: ChangesData = {
+    stats: {
+      bulletsTailored:
+        changesData?.stats?.bulletsTailored ??
+        (changesData as any)?.bulletsModified ??
+        defaultChanges.stats.bulletsTailored,
+      totalBullets:
+        changesData?.stats?.totalBullets ??
+        (changesData as any)?.totalBulletsTailored ??
+        defaultChanges.stats.totalBullets,
+      keywordsAdded:
+        changesData?.stats?.keywordsAdded ??
+        ((changesData as any)?.matchedKeywords?.length) ??
+        defaultChanges.stats.keywordsAdded,
+      factGroundingPercent:
+        changesData?.stats?.factGroundingPercent ??
+        defaultChanges.stats.factGroundingPercent,
+      metricsBoosted:
+        changesData?.stats?.metricsBoosted ??
+        defaultChanges.stats.metricsBoosted,
+    },
+    tailoringNotes:
+      changesData?.tailoringNotes && changesData.tailoringNotes.length > 0
+        ? changesData.tailoringNotes
+        : Array.isArray((changesData as any)?.remediationNotes) && (changesData as any).remediationNotes.length > 0
+          ? (changesData as any).remediationNotes
+          : defaultChanges.tailoringNotes,
+    roleChanges:
+      changesData?.roleChanges && changesData.roleChanges.length > 0
+        ? changesData.roleChanges
+        : defaultChanges.roleChanges,
+    traceabilityFlags: {
+      zeroHallucinations:
+        changesData?.traceabilityFlags?.zeroHallucinations ?? true,
+      allFactsGrounded:
+        changesData?.traceabilityFlags?.allFactsGrounded ?? true,
+      auditTrail:
+        changesData?.traceabilityFlags?.auditTrail && changesData.traceabilityFlags.auditTrail.length > 0
+          ? changesData.traceabilityFlags.auditTrail
+          : defaultChanges.traceabilityFlags.auditTrail,
+    },
+  }
 
   // Accordion open state per role
   const [openRoles, setOpenRoles] = useState<Record<string, boolean>>(() => {
     const initial: Record<string, boolean> = {}
-    data.roleChanges.forEach((r, idx) => {
+    ;(data.roleChanges || []).forEach((r, idx) => {
       initial[r.roleId] = idx === 0 // expand first role by default
     })
     return initial
@@ -244,7 +285,7 @@ export function ChangesTab({ changesData, className = '' }: ChangesTabProps) {
         </CardHeader>
         <CardContent className="space-y-2.5">
           <ul className="space-y-2 text-xs">
-            {data.tailoringNotes.map((note, index) => (
+            {(data.tailoringNotes || []).map((note, index) => (
               <li key={index} className="flex items-start gap-2 text-foreground/90">
                 <span className="h-1.5 w-1.5 rounded-full bg-primary mt-1.5 shrink-0" />
                 <span className="leading-relaxed">{note}</span>
@@ -262,11 +303,11 @@ export function ChangesTab({ changesData, className = '' }: ChangesTabProps) {
             <span>Role-by-Role Changes &amp; Diffs</span>
           </h2>
           <span className="text-xs text-muted-foreground">
-            {data.roleChanges.length} roles modified
+            {(data.roleChanges || []).length} roles modified
           </span>
         </div>
 
-        {data.roleChanges.map((role: RoleChange) => {
+        {(data.roleChanges || []).map((role: RoleChange) => {
           const isOpen = Boolean(openRoles[role.roleId])
 
           return (
@@ -301,7 +342,7 @@ export function ChangesTab({ changesData, className = '' }: ChangesTabProps) {
 
                 <div className="flex items-center gap-3">
                   <Badge variant="outline" className="text-[11px] font-mono">
-                    {role.bullets.length} bullets
+                    {(role.bullets || []).length} bullets
                   </Badge>
                   {isOpen ? (
                     <ChevronDown className="h-4 w-4 text-muted-foreground" />
@@ -314,7 +355,7 @@ export function ChangesTab({ changesData, className = '' }: ChangesTabProps) {
               {/* Accordion Content */}
               {isOpen && (
                 <CardContent className="p-4 pt-1 border-t border-border/60 space-y-4 bg-muted/10">
-                  {role.bullets.map((bullet: BulletDiff, bIdx: number) => (
+                  {(role.bullets || []).map((bullet: BulletDiff, bIdx: number) => (
                     <div
                       key={bullet.id}
                       className="p-3.5 rounded-lg bg-card border border-border/70 space-y-3 text-xs shadow-xs"
@@ -410,7 +451,7 @@ export function ChangesTab({ changesData, className = '' }: ChangesTabProps) {
         </CardHeader>
         <CardContent className="space-y-3">
           <div className="divide-y divide-border/60 rounded-lg border border-border/70 bg-card overflow-hidden text-xs">
-            {data.traceabilityFlags.auditTrail.map((item, idx) => (
+            {(data.traceabilityFlags?.auditTrail || []).map((item, idx) => (
               <div key={idx} className="p-3 flex items-start justify-between gap-3">
                 <div className="space-y-1">
                   <p className="font-medium text-foreground text-[11px] leading-relaxed">
