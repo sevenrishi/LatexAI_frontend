@@ -18,7 +18,6 @@ import {
   LayoutDashboard,
   User,
   FileCode2,
-  Sparkles,
   History,
   Settings,
   Menu,
@@ -35,7 +34,6 @@ const NAV_ITEMS = [
   { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
   { name: 'Profile KB', href: '/profile', icon: User },
   { name: 'Templates', href: '/templates', icon: FileCode2 },
-  { name: 'New Resume', href: '/generate', icon: Sparkles, highlight: true },
   { name: 'History', href: '/history', icon: History },
   { name: 'Settings', href: '/settings', icon: Settings },
 ]
