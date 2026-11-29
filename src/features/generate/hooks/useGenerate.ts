@@ -1,7 +1,26 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
+import React from 'react'
+import {
+  useQuery,
+  useMutation,
+  useQueryClient,
+  QueryClientContext,
+  QueryClient,
+} from '@tanstack/react-query'
 import { generateApi } from '../api/generateApi'
 import type { GenerateRequest, JobFetchRequest, TailoredContent } from '@/types/generation'
 import { ApiError } from '@/lib/api'
+
+const fallbackQueryClient = new QueryClient({
+  defaultOptions: {
+    queries: { retry: false },
+    mutations: { retry: false },
+  },
+})
+
+export function useOptionalQueryClient() {
+  const client = React.useContext(QueryClientContext)
+  return client || fallbackQueryClient
+}
 
 export function useGenerationUsage() {
   return useQuery({
@@ -121,6 +140,22 @@ export function useResetGenerationContent() {
       queryClient.invalidateQueries({ queryKey: ['generation', id] })
     },
   })
+}
+
+export function useRefineGeneration() {
+  const queryClient = useOptionalQueryClient()
+
+  return useMutation(
+    {
+      mutationFn: ({ id, prompt }: { id: string; prompt: string }) =>
+        generateApi.refineWithAi(id, prompt),
+      onSuccess: (data, variables) => {
+        queryClient.setQueryData(['generation', variables.id], data)
+        queryClient.invalidateQueries({ queryKey: ['generation', variables.id] })
+      },
+    },
+    queryClient
+  )
 }
 
 export { ApiError }

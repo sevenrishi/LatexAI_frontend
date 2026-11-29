@@ -363,7 +363,14 @@ export function ReviewPage() {
 
             {/* AI Changes Tab Content (FE-5.04) */}
             <TabsContent value="changes" className="mt-0">
-              <ChangesTab changesData={gen.changes || gen.change_summary} />
+              <ChangesTab
+                changesData={gen.changes || gen.change_summary}
+                generationId={gen.id}
+                onRefined={() => {
+                  setIsOutOfDate(false)
+                  refetch()
+                }}
+              />
             </TabsContent>
 
             {/* Manual Edit Tab Content (FE-5.05) */}

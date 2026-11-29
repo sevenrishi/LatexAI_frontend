@@ -40,6 +40,9 @@ export const generateApi = {
   resetContent: (id: string) =>
     api.post<GenerationDetail>(`/generate/${id}/content/reset`),
 
+  refineWithAi: (id: string, prompt: string) =>
+    api.post<GenerationDetail>(`/generate/${id}/refine`, { prompt }),
+
   rerenderGeneration: (id: string) =>
     api.post<GenerationDetail>(`/generate/${id}/rerender`),
 

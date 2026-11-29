@@ -10,17 +10,64 @@ import {
   ArrowRight,
   Tag,
   AlertCircle,
+  Wand2,
+  Loader2,
 } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Textarea } from '@/components/ui/textarea'
+import { toast } from 'sonner'
+import { useRefineGeneration } from '@/features/generate/hooks/useGenerate'
 import type { ChangesData, RoleChange, BulletDiff } from '@/types/generation'
 
 export interface ChangesTabProps {
   changesData?: ChangesData
+  generationId?: string
+  onRefined?: () => void
   className?: string
 }
 
-export function ChangesTab({ changesData, className = '' }: ChangesTabProps) {
+export function ChangesTab({
+  changesData,
+  generationId,
+  onRefined,
+  className = '',
+}: ChangesTabProps) {
+  const [promptText, setPromptText] = useState('')
+  const refineMutation = useRefineGeneration()
+
+  const quickPrompts = [
+    'Focus on scalability, distributed systems & high-throughput architectures',
+    'Quantify achievements with strong metrics and impact outcomes',
+    'Highlight leadership, system design, and mentoring experience',
+    'Make bullet points shorter, punchier, and executive-level',
+  ]
+
+  const handleApplyPrompt = async (instructionToUse?: string) => {
+    const text = (instructionToUse || promptText).trim()
+    if (!text) {
+      toast.error('Please enter an instruction prompt for the AI.')
+      return
+    }
+    if (!generationId) {
+      toast.info('Generation ID not provided for refinement.')
+      return
+    }
+
+    try {
+      await refineMutation.mutateAsync({ id: generationId, prompt: text })
+      setPromptText('')
+      toast.success('Resume refined with AI! Updated diffs and PDF recompiled.')
+      onRefined?.()
+    } catch (err: any) {
+      const msg =
+        err?.response?.data?.error?.message ||
+        err?.message ||
+        'Failed to refine resume with AI.'
+      toast.error(msg)
+    }
+  }
   // Default fallback data if changesData is not provided in generation
   const defaultChanges: ChangesData = {
     stats: {
@@ -228,6 +275,88 @@ export function ChangesTab({ changesData, className = '' }: ChangesTabProps) {
   return (
     <div className={`space-y-6 ${className}`} data-testid="changes-tab-preview">
       <div className="space-y-6" data-testid="changes-tab">
+      {/* 0. Prompt AI to Modify Resume */}
+      <Card
+        className="border-primary/40 bg-gradient-to-br from-primary/5 via-card to-background shadow-xs overflow-hidden"
+        data-testid="ai-prompt-modification-card"
+      >
+        <CardHeader className="pb-3">
+          <div className="flex items-center justify-between gap-2 flex-wrap">
+            <CardTitle className="text-sm font-bold flex items-center gap-2 text-foreground">
+              <Sparkles className="h-4 w-4 text-primary animate-pulse" />
+              <span>Modify Resume with AI Prompt</span>
+            </CardTitle>
+            <Badge variant="outline" className="text-[11px] bg-primary/10 text-primary border-primary/20">
+              Interactive AI Refinement
+            </Badge>
+          </div>
+          <CardDescription className="text-xs">
+            Directly guide the AI to re-engineer bullets, strengthen specific skills, change tone, or emphasize key architectural achievements.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-3">
+          {/* Quick Prompt Suggestions */}
+          <div className="space-y-1.5">
+            <span className="text-[11px] text-muted-foreground font-medium block">
+              Quick prompt suggestions:
+            </span>
+            <div className="flex items-center gap-1.5 flex-wrap">
+              {quickPrompts.map((qp, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setPromptText(qp)}
+                  disabled={refineMutation.isPending}
+                  className="text-[11px] px-2.5 py-1 rounded-full bg-background/80 border border-border/80 hover:border-primary/60 hover:text-primary transition-colors text-muted-foreground text-left cursor-pointer disabled:opacity-50"
+                  title="Use prompt"
+                >
+                  + {qp}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <Textarea
+              value={promptText}
+              onChange={(e) => setPromptText(e.target.value)}
+              placeholder="e.g. Focus heavily on my backend architecture achievements, emphasize PostgreSQL and microservices performance, and make the bullets punchier..."
+              rows={3}
+              maxLength={1000}
+              disabled={refineMutation.isPending}
+              className="text-xs leading-relaxed bg-background"
+              data-testid="ai-prompt-input"
+            />
+
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              <span className="text-[10px] text-muted-foreground font-mono">
+                {promptText.length} / 1000 characters
+              </span>
+              <Button
+                type="button"
+                size="sm"
+                onClick={() => handleApplyPrompt()}
+                disabled={refineMutation.isPending || !promptText.trim()}
+                className="text-xs gap-1.5 font-semibold h-8 shadow-xs"
+                data-testid="apply-ai-prompt-button"
+              >
+                {refineMutation.isPending ? (
+                  <>
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    <span>Applying AI Modifications...</span>
+                  </>
+                ) : (
+                  <>
+                    <Wand2 className="h-3.5 w-3.5" />
+                    <span>Apply AI Changes</span>
+                  </>
+                )}
+              </Button>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
       {/* 1. Stats Bar */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs" data-testid="changes-stats-bar">
         <div className="p-3.5 rounded-xl bg-card border border-border/70 shadow-xs space-y-1">
