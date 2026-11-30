@@ -1,4 +1,3 @@
-import React from 'react'
 import { KolomlyIcon } from '@/components/brand'
 import { cn } from '@/lib/utils'
 
