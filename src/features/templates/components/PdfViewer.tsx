@@ -43,6 +43,7 @@ export interface PdfViewerProps {
   showDownload?: boolean
   showOpenInNewTab?: boolean
   extraActions?: React.ReactNode
+  onLoadSuccess?: (pdf: { numPages: number }) => void
 }
 
 export function PdfViewer({
@@ -58,6 +59,7 @@ export function PdfViewer({
   showDownload = true,
   showOpenInNewTab = true,
   extraActions,
+  onLoadSuccess,
 }: PdfViewerProps) {
   const [numPages, setNumPages] = useState<number>(0)
   const [pageNumber, setPageNumber] = useState<number>(1)
@@ -89,13 +91,17 @@ export function PdfViewer({
     return () => observer.disconnect()
   }, [])
 
-  const onDocumentLoadSuccess = useCallback(({ numPages }: { numPages: number }) => {
-    setNumPages(numPages)
-    setPageNumber(1)
-    setLoading(false)
-    setError(null)
-    fitWidth()
-  }, [fitWidth])
+  const onDocumentLoadSuccess = useCallback(
+    ({ numPages }: { numPages: number }) => {
+      setNumPages(numPages)
+      setPageNumber(1)
+      setLoading(false)
+      setError(null)
+      fitWidth()
+      onLoadSuccess?.({ numPages })
+    },
+    [fitWidth, onLoadSuccess]
+  )
 
   const onDocumentLoadError = useCallback((err: Error) => {
     console.error('PDF loading error:', err)
@@ -321,10 +327,12 @@ export function PdfViewer({
                 onLoadSuccess={onDocumentLoadSuccess}
                 onLoadError={onDocumentLoadError}
                 loading={
-                  <div className="flex flex-col items-center justify-center p-16 gap-3">
-                    <RefreshCw className="h-8 w-8 animate-spin text-primary opacity-70" />
-                    <span className="text-xs text-muted-foreground">Rendering document pages...</span>
-                  </div>
+                  numPages === 0 ? (
+                    <div className="flex flex-col items-center justify-center p-16 gap-3">
+                      <RefreshCw className="h-8 w-8 animate-spin text-primary opacity-70" />
+                      <span className="text-xs text-muted-foreground">Rendering document pages...</span>
+                    </div>
+                  ) : null
                 }
               >
                 <Page
@@ -333,6 +341,7 @@ export function PdfViewer({
                   rotate={rotation}
                   renderTextLayer={true}
                   renderAnnotationLayer={true}
+                  loading={null}
                   className="bg-white rounded-sm shadow-2xl ring-1 ring-black/10"
                 />
               </Document>

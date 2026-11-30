@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import {
   ArrowLeft,
@@ -128,8 +128,13 @@ export function ReviewPage() {
     }
   }
 
+  const hasLoadedOnceRef = useRef(false)
+  if (generation) {
+    hasLoadedOnceRef.current = true
+  }
+
   // Loading skeleton state (only on initial load before generation data is cached)
-  if (isLoading && !generation) {
+  if (isLoading && !generation && !hasLoadedOnceRef.current) {
     return (
       <div className="space-y-6 max-w-7xl mx-auto" data-testid="review-loading-skeleton">
         <div className="flex flex-col sm:flex-row justify-between gap-4">

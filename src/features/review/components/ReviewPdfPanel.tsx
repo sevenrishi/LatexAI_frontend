@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from 'react'
+import { useState, useCallback, useEffect, useRef } from 'react'
 import {
   RefreshCw,
   AlertTriangle,
@@ -43,6 +43,39 @@ export function ReviewPdfPanel({
   extraActions,
 }: ReviewPdfPanelProps) {
   const [hasAutoRefreshed, setHasAutoRefreshed] = useState(false)
+  const [isPdfLoading, setIsPdfLoading] = useState(false)
+  const previousUrlRef = useRef(pdfUrl)
+
+  // Track recompilation and URL changes to maintain a smooth overlay until the new PDF renders
+  useEffect(() => {
+    if (isRerendering) {
+      setIsPdfLoading(true)
+    }
+  }, [isRerendering])
+
+  useEffect(() => {
+    if (pdfUrl && pdfUrl !== previousUrlRef.current) {
+      previousUrlRef.current = pdfUrl
+      // When a new PDF URL arrives after compile, keep showing the smooth overlay until loaded
+      setIsPdfLoading(true)
+    }
+  }, [pdfUrl])
+
+  // Safety fallback timeout so overlay never hangs if onLoadSuccess does not trigger
+  useEffect(() => {
+    if (isPdfLoading && !isRerendering) {
+      const timer = setTimeout(() => {
+        setIsPdfLoading(false)
+      }, 1500)
+      return () => clearTimeout(timer)
+    }
+  }, [isPdfLoading, isRerendering])
+
+  const handleDocumentLoaded = () => {
+    setIsPdfLoading(false)
+  }
+
+  const isOverlayActive = isRerendering || isPdfLoading
 
   // Handle URL expiration detection & manual/auto refetch (FE-5.02)
   const isUrlExpired = useCallback(() => {
@@ -99,7 +132,7 @@ export function ReviewPdfPanel({
         {/* Content Area with Out-of-Date Overlay (FE-5.02) */}
         <CardContent className="p-0 flex-1 relative min-h-[580px] flex flex-col bg-muted/10 overflow-hidden">
           {/* Out of Date Floating Warning Banner */}
-          {isOutOfDate && !isRerendering && (
+          {isOutOfDate && !isOverlayActive && (
             <div
               className="absolute top-3 left-3 right-3 z-20 p-2.5 rounded-lg bg-amber-500/90 text-amber-950 backdrop-blur-md shadow-md border border-amber-600/30 flex items-center justify-between gap-3 animate-in slide-in-from-top-2 duration-200"
               data-testid="out-of-date-overlay"
@@ -117,19 +150,19 @@ export function ReviewPdfPanel({
                   size="sm"
                   variant="secondary"
                   onClick={onRerender}
-                  disabled={isRerendering}
+                  disabled={isOverlayActive}
                   className="h-7 px-2.5 text-xs font-semibold shrink-0 gap-1 bg-white hover:bg-amber-100 text-amber-950"
                   data-testid="overlay-rerender-button"
                 >
-                  <RefreshCw className={`h-3 w-3 ${isRerendering ? 'animate-spin' : ''}`} />
-                  {isRerendering ? 'Compiling...' : 'Re-render'}
+                  <RefreshCw className={`h-3 w-3 ${isOverlayActive ? 'animate-spin' : ''}`} />
+                  {isOverlayActive ? 'Compiling...' : 'Re-render'}
                 </Button>
               )}
             </div>
           )}
 
           {/* Dedicated PDF Section Compiling Overlay */}
-          {isRerendering && (
+          {isOverlayActive && (
             <div
               className="absolute inset-0 z-30 flex flex-col items-center justify-center bg-background/85 backdrop-blur-xs transition-all animate-in fade-in duration-200"
               data-testid="pdf-compiling-overlay"
@@ -155,7 +188,8 @@ export function ReviewPdfPanel({
               fileName={fileName}
               className="h-full border-none rounded-none"
               onCompileRequest={onRerender}
-              isCompiling={isRerendering}
+              isCompiling={isOverlayActive}
+              onLoadSuccess={handleDocumentLoaded}
               showDownload={false}
               showOpenInNewTab={false}
               extraActions={extraActions}
