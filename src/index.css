@@ -38,6 +38,7 @@
 }
 
 :root {
+  color-scheme: light;
   --background: 40 20% 98.5%;
   --foreground: 35 15% 12%;
 
@@ -70,6 +71,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --background: 36 12% 6%;
   --foreground: 40 15% 94%;
 
@@ -101,6 +103,60 @@
 
 * {
   border-color: hsl(var(--border));
+  scrollbar-width: thin;
+}
+
+html.dark,
+.dark {
+  scrollbar-color: hsl(36 10% 25%) hsl(36 12% 6%);
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(140, 135, 125, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(140, 135, 125, 0.55);
+}
+
+/* Dark Theme Scrollbars - rich black track with sleek charcoal thumb */
+.dark ::-webkit-scrollbar,
+.dark::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.dark ::-webkit-scrollbar-track,
+.dark::-webkit-scrollbar-track {
+  background: hsl(36 12% 6%);
+}
+
+.dark ::-webkit-scrollbar-thumb,
+.dark::-webkit-scrollbar-thumb {
+  background: hsl(36 10% 25%);
+  border-radius: 9999px;
+  border: 1.5px solid hsl(36 12% 6%);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover,
+.dark::-webkit-scrollbar-thumb:hover {
+  background: hsl(36 10% 36%);
+}
+
+.dark ::-webkit-scrollbar-corner,
+.dark::-webkit-scrollbar-corner {
+  background: hsl(36 12% 6%);
 }
 
 body {
