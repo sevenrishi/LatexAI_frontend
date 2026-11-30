@@ -189,33 +189,38 @@ export function AppLayout() {
           sidebarCollapsed ? 'w-18' : 'w-64'
         )}
       >
-        <div
-          className={cn(
-            'flex h-12 shrink-0 items-center border-b border-border relative overflow-visible transition-all duration-300',
-            sidebarCollapsed ? 'justify-center px-0' : 'px-3 justify-between'
-          )}
-        >
-          {/* While collapsed: show only the compact K icon */}
-          {sidebarCollapsed ? (
-            <button
-              type="button"
-              onClick={toggleSidebar}
-              className="flex items-center justify-center cursor-pointer hover:opacity-85 hover:scale-105 transition-all duration-200 p-0.5 focus:outline-hidden"
-              title="Expand sidebar"
-              aria-label="Expand sidebar"
-            >
-              <KolomlyIcon height={34} />
-            </button>
-          ) : (
-            /* While expanded: show only the full Kolomly logo */
-            <Link
-              to="/dashboard"
-              className="flex items-center transition-opacity hover:opacity-90"
-              title="Kolomly"
-            >
-              <KolomlyLogo width={98} height={37} className="block" />
-            </Link>
-          )}
+        <div className="flex h-12 shrink-0 items-center border-b border-border relative overflow-visible transition-all duration-300">
+          {/* While collapsed: show only the compact K icon centered */}
+          <button
+            type="button"
+            onClick={toggleSidebar}
+            className={cn(
+              'absolute inset-0 flex items-center justify-center cursor-pointer transition-all duration-300 ease-in-out focus:outline-hidden',
+              sidebarCollapsed
+                ? 'opacity-100 scale-100 pointer-events-auto'
+                : 'opacity-0 scale-75 pointer-events-none'
+            )}
+            title="Expand sidebar"
+            aria-label="Expand sidebar"
+            tabIndex={sidebarCollapsed ? 0 : -1}
+          >
+            <KolomlyIcon height={34} className="hover:opacity-85 hover:scale-105 transition-transform duration-200" />
+          </button>
+
+          {/* While expanded: show full Kolomly logo aligned with navigation tabs */}
+          <Link
+            to="/dashboard"
+            className={cn(
+              'flex items-center pl-6 transition-all duration-300 ease-in-out hover:opacity-90',
+              sidebarCollapsed
+                ? 'opacity-0 scale-75 -translate-x-2 pointer-events-none'
+                : 'opacity-100 scale-100 translate-x-0 pointer-events-auto'
+            )}
+            title="Kolomly"
+            tabIndex={sidebarCollapsed ? -1 : 0}
+          >
+            <KolomlyLogo width={98} height={37} className="block" />
+          </Link>
 
           <Button
             variant={sidebarCollapsed ? 'outline' : 'ghost'}
