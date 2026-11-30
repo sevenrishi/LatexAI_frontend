@@ -40,6 +40,9 @@ export interface PdfViewerProps {
   emptyMessage?: string
   openInNewTabUrl?: string
   onOpenInNewTab?: () => void
+  showDownload?: boolean
+  showOpenInNewTab?: boolean
+  extraActions?: React.ReactNode
 }
 
 export function PdfViewer({
@@ -52,6 +55,9 @@ export function PdfViewer({
   emptyMessage = 'Compile LaTeX to view rendered PDF',
   openInNewTabUrl,
   onOpenInNewTab,
+  showDownload = true,
+  showOpenInNewTab = true,
+  extraActions,
 }: PdfViewerProps) {
   const [numPages, setNumPages] = useState<number>(0)
   const [pageNumber, setPageNumber] = useState<number>(1)
@@ -61,6 +67,14 @@ export function PdfViewer({
   const [error, setError] = useState<string | null>(null)
   const [containerWidth, setContainerWidth] = useState<number>(600)
   const containerRef = useRef<HTMLDivElement>(null)
+
+  const fitWidth = useCallback(() => {
+    if (!containerRef.current) return
+    const available = containerRef.current.clientWidth - 48
+    // standard letter width is 612 pt
+    const calculated = +(available / 612).toFixed(2)
+    setScale(Math.max(0.5, Math.min(2.0, calculated)))
+  }, [])
 
   // Measure container for responsive page rendering
   useEffect(() => {
@@ -80,7 +94,8 @@ export function PdfViewer({
     setPageNumber(1)
     setLoading(false)
     setError(null)
-  }, [])
+    fitWidth()
+  }, [fitWidth])
 
   const onDocumentLoadError = useCallback((err: Error) => {
     console.error('PDF loading error:', err)
@@ -91,13 +106,6 @@ export function PdfViewer({
   const zoomIn = () => setScale((prev) => Math.min(2.5, +(prev + 0.15).toFixed(2)))
   const zoomOut = () => setScale((prev) => Math.max(0.4, +(prev - 0.15).toFixed(2)))
   const resetZoom = () => setScale(1.0)
-  const fitWidth = () => {
-    if (!containerRef.current) return
-    const available = containerRef.current.clientWidth - 48
-    // standard letter width is 612 pt
-    const calculated = +(available / 612).toFixed(2)
-    setScale(Math.max(0.5, Math.min(2.0, calculated)))
-  }
 
   const rotate = () => setRotation((prev) => (prev + 90) % 360)
 
@@ -248,37 +256,44 @@ export function PdfViewer({
           </div>
 
           {/* Actions */}
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1.5">
             {onCompileRequest && (
               <Button
                 variant="outline"
                 size="sm"
-                className="h-7 px-2 text-xs gap-1.5"
+                className="h-7 px-2.5 text-xs gap-1.5 font-medium shadow-xs"
                 onClick={onCompileRequest}
                 disabled={isCompiling}
+                data-testid="recompile-button"
               >
                 <RefreshCw className={`h-3 w-3 ${isCompiling ? 'animate-spin' : ''}`} />
                 {isCompiling ? 'Compiling...' : 'Recompile'}
               </Button>
             )}
 
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button variant="ghost" size="icon" className="h-7 w-7" onClick={openInNewTab}>
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent>Open in New Tab</TooltipContent>
-            </Tooltip>
+            {extraActions}
 
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button variant="ghost" size="icon" className="h-7 w-7" onClick={handleDownload}>
-                  <Download className="h-3.5 w-3.5" />
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent>Download PDF</TooltipContent>
-            </Tooltip>
+            {showOpenInNewTab && (
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button variant="ghost" size="icon" className="h-7 w-7" onClick={openInNewTab}>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>Open in New Tab</TooltipContent>
+              </Tooltip>
+            )}
+
+            {showDownload && (
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button variant="ghost" size="icon" className="h-7 w-7" onClick={handleDownload}>
+                    <Download className="h-3.5 w-3.5" />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>Download PDF</TooltipContent>
+              </Tooltip>
+            )}
           </div>
         </div>
 
@@ -316,10 +331,9 @@ export function PdfViewer({
                   pageNumber={pageNumber}
                   scale={scale}
                   rotate={rotation}
-                  width={containerWidth ? Math.min(containerWidth - 32, 612 * scale) : undefined}
                   renderTextLayer={true}
                   renderAnnotationLayer={true}
-                  className="bg-white rounded-sm"
+                  className="bg-white rounded-sm shadow-2xl ring-1 ring-black/10"
                 />
               </Document>
             </div>

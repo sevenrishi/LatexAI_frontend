@@ -7,6 +7,7 @@ export interface DownloadOptions {
   applicantName?: string
   jobTitle?: string
   companyName?: string
+  resumeName?: string
   fallbackPdfUrl?: string
   fallbackLatexSource?: string
 }
@@ -22,13 +23,27 @@ export function resolveCustomFilename({
   applicantName,
   jobTitle,
   companyName,
+  resumeName,
   format,
 }: {
   applicantName?: string
   jobTitle?: string
   companyName?: string
+  resumeName?: string
   format: 'pdf' | 'tex'
 }): string {
+  if (resumeName && resumeName.trim().length > 0) {
+    let clean = resumeName.trim()
+    const ext = `.${format}`
+    if (clean.toLowerCase().endsWith(ext)) {
+      clean = clean.slice(0, -ext.length)
+    }
+    const sanitized = sanitizeFileName(clean)
+    if (sanitized) {
+      return `${sanitized}.${format}`
+    }
+  }
+
   const parts: string[] = []
 
   if (applicantName?.trim()) {
@@ -50,6 +65,7 @@ export async function downloadResumeFile(options: DownloadOptions): Promise<stri
     applicantName,
     jobTitle,
     companyName,
+    resumeName,
     fallbackPdfUrl,
     fallbackLatexSource,
   } = options
@@ -58,6 +74,7 @@ export async function downloadResumeFile(options: DownloadOptions): Promise<stri
     applicantName,
     jobTitle,
     companyName,
+    resumeName,
     format,
   })
 

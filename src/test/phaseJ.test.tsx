@@ -298,6 +298,12 @@ describe('Phase J — Review, Download, History, and Settings', () => {
         format: 'tex',
       })
       expect(texFileName).toBe('Alex_Rivera_Senior_Systems_Architect_Anthropic_Resume.tex')
+
+      const customModifiedFileName = resolveCustomFilename({
+        resumeName: 'My Special Tech Resume',
+        format: 'pdf',
+      })
+      expect(customModifiedFileName).toBe('My_Special_Tech_Resume.pdf')
     })
 
     it('downloads PDF using API-provided signed URL', async () => {

@@ -398,37 +398,32 @@ export function EditTab({
         </button>
       )}
       <div className="space-y-6" data-testid="edit-tab">
-        {/* Top Action Bar & Pending compilation alert */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 rounded-xl bg-card border border-border/80 shadow-xs">
-          <div className="space-y-0.5">
-            <div className="flex items-center gap-2">
-              <h2 className="text-sm font-bold text-foreground">Content Editor</h2>
-              {(isDirty || isOutOfDate) && (
-                <Badge variant="warning" className="text-[11px] gap-1 animate-pulse">
-                  <AlertTriangle className="h-3 w-3" />
-                  Uncompiled changes
-                </Badge>
-              )}
-            </div>
-            <p className="text-xs text-muted-foreground">
-              Edit text fields, fine-tune bullet points, and re-render the compiled LaTeX PDF.
-            </p>
+        {/* Sleek Action Bar - Minimalist & Compact */}
+        <div className="flex items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-card/60 border border-border/60 shadow-xs">
+          <div className="flex items-center gap-2 min-w-0">
+            <h2 className="text-xs font-semibold text-foreground">Content Editor</h2>
+            {(isDirty || isOutOfDate) && (
+              <Badge variant="warning" className="text-[10px] py-0 h-5 gap-1 font-medium animate-pulse">
+                <AlertTriangle className="h-2.5 w-2.5" />
+                Uncompiled changes
+              </Badge>
+            )}
           </div>
 
-          <div className="flex items-center gap-2 w-full sm:w-auto">
+          <div className="flex items-center gap-1.5 shrink-0">
             <Button
               type="button"
-              variant="outline"
+              variant="ghost"
               size="sm"
               onClick={() => setResetDialogOpen(true)}
               disabled={isSaving || isResetting}
-              className="text-xs gap-1.5 flex-1 sm:flex-initial"
+              className="h-7 px-2 text-xs gap-1 text-muted-foreground hover:text-foreground"
               data-testid="reset-ai-button"
             >
               {isResetting ? (
-                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                <Loader2 className="h-3 w-3 animate-spin" />
               ) : (
-                <RotateCcw className="h-3.5 w-3.5 text-muted-foreground" />
+                <RotateCcw className="h-3 w-3 text-muted-foreground" />
               )}
               <span>Reset to AI</span>
             </Button>
@@ -439,13 +434,13 @@ export function EditTab({
               size="sm"
               onClick={handleSaveAndRerender}
               disabled={isSaving}
-              className="text-xs gap-1.5 font-semibold flex-1 sm:flex-initial"
+              className="h-7 px-2.5 text-xs gap-1 font-semibold shadow-xs"
               data-testid="save-rerender-button"
             >
               {isSaving ? (
-                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                <Loader2 className="h-3 w-3 animate-spin" />
               ) : (
-                <Save className="h-3.5 w-3.5" />
+                <Save className="h-3 w-3" />
               )}
               <span>Save &amp; Re-render</span>
             </Button>

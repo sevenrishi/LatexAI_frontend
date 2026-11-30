@@ -60,12 +60,14 @@ export function HistoryItemRow({
 
   const handleDownload = async (format: 'pdf' | 'tex') => {
     setIsDownloading(true)
+    const customName = typeof window !== 'undefined' ? localStorage.getItem(`resume_name_${item.id}`) || undefined : undefined
     try {
       await downloadResumeFile({
         generationId: item.id,
         format,
         jobTitle: item.jobTitle,
         companyName: item.companyName,
+        resumeName: customName,
         fallbackPdfUrl: item.compiledPdfUrl,
         fallbackLatexSource: item.latexSource,
       })

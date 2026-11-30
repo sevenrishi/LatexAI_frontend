@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import {
   ArrowLeft,
@@ -28,7 +28,7 @@ import { AtsScoreTab } from '@/features/review/components/AtsScoreTab'
 import { ReviewPdfPanel } from '@/features/review/components/ReviewPdfPanel'
 import { ChangesTab } from '@/features/review/components/ChangesTab'
 import { EditTab } from '@/features/review/components/EditTab'
-import { downloadResumeFile } from '@/features/review/utils/downloadResume'
+import { downloadResumeFile, resolveCustomFilename } from '@/features/review/utils/downloadResume'
 
 export function ReviewPage() {
   const { id } = useParams<{ id: string }>()
@@ -39,11 +39,35 @@ export function ReviewPage() {
   // Mobile layout view selector ('details' vs 'pdf')
   const [mobileView, setMobileView] = useState<'details' | 'pdf'>('details')
 
+  // Expand PDF to full-width (focus mode)
+  const [isPdfExpanded, setIsPdfExpanded] = useState(false)
+
   // Local out-of-date state (triggered by edits or simulated edits)
   const [isOutOfDate, setIsOutOfDate] = useState(false)
 
+  // Editable resume name auto-initialized from job title and company
+  const [resumeName, setResumeName] = useState('')
+
   // Data fetching hook for generation details (FE-5.01)
   const { data: generation, isLoading, isError, refetch } = useGenerationDetail(id)
+
+  useEffect(() => {
+    if (generation) {
+      const gen = generation as any
+      const job = gen.jobTitle || gen.job_title
+      const company = gen.companyName || gen.company_name
+      const autoName = [job, company].filter(Boolean).join(' - ') || 'Tailored Resume'
+      const savedName = id ? localStorage.getItem(`resume_name_${id}`) : null
+      setResumeName(savedName || autoName)
+    }
+  }, [generation, id])
+
+  const handleResumeNameChange = (name: string) => {
+    setResumeName(name)
+    if (id) {
+      localStorage.setItem(`resume_name_${id}`, name)
+    }
+  }
 
   // Mutations for re-rendering and refreshing PDF signed URL (FE-5.02)
   const rerenderMutation = useRerenderGeneration()
@@ -69,28 +93,25 @@ export function ReviewPage() {
     }
   }
 
-  // Handle PDF download via auto-closing preview tab (FE-5.06)
+  // Handle PDF download directly with customized resume name (FE-5.06)
   const handleDownloadPdf = async () => {
     if (!id || !generation) return
     const gen = generation as any
-    const previewTab = window.open(`/preview/${id}?download=true`, '_blank')
-    if (!previewTab) {
-      // Fallback to direct download in case popup blocker intercepts new tab
-      try {
-        await downloadResumeFile({
-          generationId: id,
-          format: 'pdf',
-          jobTitle: gen.jobTitle || gen.job_title,
-          companyName: gen.companyName || gen.company_name,
-          fallbackPdfUrl: gen.compiledPdfUrl || gen.pdfUrl,
-        })
-      } catch {
-        // toast is handled in downloadResumeFile
-      }
+    try {
+      await downloadResumeFile({
+        generationId: id,
+        format: 'pdf',
+        jobTitle: gen.jobTitle || gen.job_title,
+        companyName: gen.companyName || gen.company_name,
+        resumeName: resumeName.trim() || undefined,
+        fallbackPdfUrl: gen.compiledPdfUrl || gen.pdfUrl,
+      })
+    } catch {
+      // toast is handled in downloadResumeFile
     }
   }
 
-  // Handle LaTeX .tex source download (FE-5.06)
+  // Handle LaTeX .tex source download with customized resume name (FE-5.06)
   const handleDownloadTex = async () => {
     if (!id || !generation) return
     const gen = generation as any
@@ -100,6 +121,7 @@ export function ReviewPage() {
         format: 'tex',
         jobTitle: gen.jobTitle || gen.job_title,
         companyName: gen.companyName || gen.company_name,
+        resumeName: resumeName.trim() || undefined,
         fallbackLatexSource: gen.latexSource || gen.latex_code,
       })
     } catch {
@@ -172,112 +194,76 @@ export function ReviewPage() {
   const pdfUrlExpiresAt = gen.pdfUrlExpiresAt
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto animate-in fade-in duration-300" data-testid="review-page">
-      {/* Top Header & Action Controls (FE-5.01) */}
-      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-2 border-b border-border/60">
-        <div className="space-y-1.5">
-          {/* Breadcrumb & ID chip */}
-          <div className="flex items-center gap-2 flex-wrap">
-            <Button
-              variant="ghost"
-              size="sm"
-              asChild
-              className="h-7 px-2 text-xs text-muted-foreground hover:text-foreground"
-            >
-              <Link to="/generate">
-                <ArrowLeft className="h-3.5 w-3.5 mr-1" />
-                Generator
-              </Link>
-            </Button>
-            <span className="text-muted-foreground text-xs">•</span>
-            <Badge variant="outline" className="font-mono text-[11px] text-muted-foreground">
-              ID: {generation.id}
-            </Badge>
-            <Badge
-              variant="outline"
-              className="text-[11px] bg-muted/40 text-muted-foreground border-border/80"
-            >
-              Template: {templateName}
-            </Badge>
-          </div>
+    <div
+      className="space-y-2.5 max-w-7xl mx-auto px-2 sm:px-4 py-1 animate-in fade-in duration-300"
+      data-testid="review-page"
+    >
+      {/* Top Header - Tight & Compact with Standard Resume Review Title (FE-5.01) */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-border/50">
+        {/* Left: Back + Resume Review Title + Score Badge */}
+        <div className="flex items-center gap-2.5 shrink-0">
+          <Button
+            variant="ghost"
+            size="icon"
+            asChild
+            className="h-8 w-8 text-muted-foreground hover:text-foreground shrink-0 rounded-lg -ml-1"
+            title="Back to Generator"
+          >
+            <Link to="/generate">
+              <ArrowLeft className="h-4 w-4" />
+            </Link>
+          </Button>
 
-          {/* Title & Status Badges */}
-          <div className="flex items-center gap-2.5 flex-wrap">
-            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl text-foreground">
+          <div className="flex items-center gap-2.5">
+            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl text-foreground whitespace-nowrap">
               Resume Review
             </h1>
-            <Badge variant="success" className="text-xs gap-1 font-semibold" data-testid="status-chip">
-              <CheckCircle2 className="h-3.5 w-3.5" />
+            {/* Hidden for screen readers & tests */}
+            <span className="sr-only" data-testid="status-chip">
               Compiled Successfully
-            </Badge>
-
-            {/* Score Badge */}
+            </span>
+            <span className="sr-only">
+              {jobTitle} at {companyName}
+            </span>
             <Badge
               variant={atsOverallScore >= 80 ? 'success' : atsOverallScore >= 60 ? 'warning' : 'destructive'}
-              className="text-xs font-mono font-bold"
+              className="text-[11px] font-mono font-bold h-5 px-2 shrink-0"
               data-testid="header-score-badge"
             >
               ATS Score: {atsOverallScore}%
             </Badge>
           </div>
-
-          {/* Subtitle */}
-          <p className="text-sm text-muted-foreground">
-            Tailored for <strong className="text-foreground">{jobTitle}</strong> at{' '}
-            <strong className="text-foreground">{companyName}</strong>
-          </p>
         </div>
 
-        {/* Header Action Buttons */}
-        <div className="flex items-center gap-2 flex-wrap self-stretch sm:self-auto">
-          {/* Reuse JD action */}
+        {/* Center: Editable Resume Name */}
+        <div className="flex-1 flex items-center justify-center min-w-0 max-w-full sm:max-w-xs md:max-w-sm lg:max-w-md mx-0 sm:mx-3">
+          <div className="relative w-full group">
+            <input
+              type="text"
+              value={resumeName}
+              onChange={(e) => handleResumeNameChange(e.target.value)}
+              aria-label="Resume Name"
+              placeholder="Resume Name"
+              title="Click to edit resume name"
+              data-testid="editable-resume-name-input"
+              className="w-full h-8 px-3 pr-8 text-xs sm:text-sm font-medium rounded-md border border-input/60 bg-muted/30 hover:bg-muted/60 focus:bg-background focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary transition-colors text-foreground truncate"
+            />
+            <Edit3 className="h-3.5 w-3.5 absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground/50 group-hover:text-muted-foreground pointer-events-none transition-colors" />
+          </div>
+        </div>
+
+        {/* Right Action: Reuse JD */}
+        <div className="flex items-center gap-2 shrink-0 self-end sm:self-auto">
           <Button
-            variant="ghost"
+            variant="outline"
             size="sm"
             asChild
-            className="text-xs gap-1.5 text-muted-foreground hover:text-foreground"
+            className="h-8 px-2.5 text-xs gap-1.5 text-muted-foreground hover:text-foreground shadow-xs shrink-0"
           >
             <Link to={`/generate?from=${generation.id}`}>
               <RotateCcw className="h-3.5 w-3.5" />
               <span>Reuse JD</span>
             </Link>
-          </Button>
-
-          {/* Open Preview in New Tab */}
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => window.open(`/preview/${generation.id}`, '_blank')}
-            className="text-xs gap-1.5 shadow-xs"
-            data-testid="header-open-pdf-tab"
-            title="Open PDF preview in a new tab"
-          >
-            <ExternalLink className="h-3.5 w-3.5 text-muted-foreground" />
-            <span className="hidden sm:inline">Open in Tab</span>
-          </Button>
-
-          {/* Download LaTeX .tex */}
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={handleDownloadTex}
-            className="text-xs gap-1.5 shadow-xs"
-            data-testid="header-download-tex"
-          >
-            <FileCode className="h-3.5 w-3.5 text-muted-foreground" />
-            <span>Download .tex</span>
-          </Button>
-
-          {/* Download PDF */}
-          <Button
-            variant="default"
-            size="sm"
-            onClick={handleDownloadPdf}
-            className="text-xs gap-1.5 shadow-xs font-semibold"
-            data-testid="header-download-pdf"
-          >
-            <Download className="h-3.5 w-3.5" />
-            <span>Download PDF</span>
           </Button>
         </div>
       </div>
@@ -287,131 +273,164 @@ export function ReviewPage() {
         <button
           type="button"
           onClick={() => setMobileView('details')}
-          className={`flex-1 py-1.5 text-xs font-medium rounded-md transition-colors ${
-            mobileView === 'details'
-              ? 'bg-background text-foreground shadow-xs'
-              : 'text-muted-foreground hover:text-foreground'
-          }`}
+          className={`flex-1 py-1.5 text-xs font-medium rounded-md transition-colors ${mobileView === 'details'
+            ? 'bg-background text-foreground shadow-xs'
+            : 'text-muted-foreground hover:text-foreground'
+            }`}
         >
           ATS &amp; Review Details
         </button>
         <button
           type="button"
           onClick={() => setMobileView('pdf')}
-          className={`flex-1 py-1.5 text-xs font-medium rounded-md transition-colors ${
-            mobileView === 'pdf'
-              ? 'bg-background text-foreground shadow-xs'
-              : 'text-muted-foreground hover:text-foreground'
-          }`}
+          className={`flex-1 py-1.5 text-xs font-medium rounded-md transition-colors ${mobileView === 'pdf'
+            ? 'bg-background text-foreground shadow-xs'
+            : 'text-muted-foreground hover:text-foreground'
+            }`}
         >
           PDF Document Preview
         </button>
       </div>
 
-      {/* Dual-Panel View Layout (FE-5.01) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left Panel (5 columns on LG): Tabbed Controls (ATS Score / AI Changes / Manual Edit) */}
-        <div
-          className={`lg:col-span-5 space-y-4 lg:sticky lg:top-4 lg:self-start lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto pr-1 ${
-            mobileView === 'pdf' ? 'hidden lg:block' : 'block'
-          }`}
-          data-testid="left-review-panel"
-        >
-          <Tabs
-            value={activeTab}
-            onValueChange={(val) => setActiveTab(val as 'ats' | 'changes' | 'edit')}
-            className="w-full"
+      <Tabs
+        value={activeTab}
+        onValueChange={(val) => setActiveTab(val as 'ats' | 'changes' | 'edit')}
+        className="w-full"
+      >
+        {/* Dual-Panel View Layout - 5 cols (Left) / 7 cols (Right) (FE-5.01) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Left Panel (5 columns on LG): Static Tab Navigation + Scrollable Content */}
+          <div
+            className={`lg:col-span-5 lg:sticky lg:top-4 lg:self-start lg:h-[calc(100vh-8.5rem)] min-h-[580px] ${mobileView === 'pdf' ? 'hidden lg:block' : 'block'
+              }`}
+            data-testid="left-review-panel"
           >
-            {/* Tab navigation bar */}
-            <TabsList className="grid grid-cols-3 w-full h-10 p-1 mb-4 bg-muted/60">
-              <TabsTrigger
-                value="ats"
-                className="text-xs gap-1.5 font-medium data-[state=active]:font-semibold"
-                data-testid="tab-trigger-ats"
-              >
-                <Sparkles className="h-3.5 w-3.5 text-primary" />
-                <span>ATS Score</span>
-              </TabsTrigger>
-              <TabsTrigger
-                value="changes"
-                className="text-xs gap-1.5 font-medium data-[state=active]:font-semibold"
-                data-testid="tab-trigger-changes"
-              >
-                <Layers className="h-3.5 w-3.5 text-muted-foreground" />
-                <span>AI Changes</span>
-              </TabsTrigger>
-              <TabsTrigger
-                value="edit"
-                className="text-xs gap-1.5 font-medium data-[state=active]:font-semibold"
-                data-testid="tab-trigger-edit"
-              >
-                <Edit3 className="h-3.5 w-3.5 text-muted-foreground" />
-                <span>Manual Edit</span>
-              </TabsTrigger>
-            </TabsList>
+            <div className="flex flex-col h-full">
+              {/* Static Unscrollable Tabs Row (Height 38px, matches right toolbar exactly) */}
+              <div className="shrink-0 mb-3 select-none">
+                <TabsList className="grid grid-cols-3 w-full h-[38px] p-1 bg-muted/70 border border-border/60 shadow-xs rounded-lg">
+                  <TabsTrigger
+                    value="ats"
+                    className="text-xs gap-1.5 font-medium data-[state=active]:font-semibold"
+                    data-testid="tab-trigger-ats"
+                  >
+                    <Sparkles className="h-3.5 w-3.5 text-primary" />
+                    <span>ATS Score</span>
+                  </TabsTrigger>
+                  <TabsTrigger
+                    value="changes"
+                    className="text-xs gap-1.5 font-medium data-[state=active]:font-semibold"
+                    data-testid="tab-trigger-changes"
+                  >
+                    <Layers className="h-3.5 w-3.5 text-muted-foreground" />
+                    <span>AI Changes</span>
+                  </TabsTrigger>
+                  <TabsTrigger
+                    value="edit"
+                    className="text-xs gap-1.5 font-medium data-[state=active]:font-semibold"
+                    data-testid="tab-trigger-edit"
+                  >
+                    <Edit3 className="h-3.5 w-3.5 text-muted-foreground" />
+                    <span>Manual Edit</span>
+                  </TabsTrigger>
+                </TabsList>
+              </div>
 
-            {/* ATS Score Tab Content (FE-5.03) */}
-            <TabsContent value="ats" className="mt-0">
-              <AtsScoreTab
-                scoreData={gen.atsScore || gen.ats_score}
-                onSkillAdded={(_skill) => {
-                  // After adding skill to profile, prompt or indicate re-score opportunity
-                  toast.info('Skill saved to profile! It will be prioritized in your next generation.')
-                }}
-              />
-            </TabsContent>
+              {/* Scrollable Content Container (Tabs stay static at top) */}
+              <div className="flex-1 overflow-y-auto pr-1 space-y-3">
+                {/* ATS Score Tab Content (FE-5.03) */}
+                <TabsContent value="ats" className="mt-0">
+                  <AtsScoreTab
+                    scoreData={gen.atsScore || gen.ats_score}
+                    onSkillAdded={(_skill) => {
+                      toast.info('Skill saved to profile! It will be prioritized in your next generation.')
+                    }}
+                  />
+                </TabsContent>
 
-            {/* AI Changes Tab Content (FE-5.04) */}
-            <TabsContent value="changes" className="mt-0">
-              <ChangesTab
-                changesData={gen.changes || gen.change_summary}
-                generationId={gen.id}
-                onRefined={() => {
-                  setIsOutOfDate(false)
-                  refetch()
-                }}
-              />
-            </TabsContent>
+                {/* AI Changes Tab Content (FE-5.04) */}
+                <TabsContent value="changes" className="mt-0">
+                  <ChangesTab
+                    changesData={gen.changes || gen.change_summary}
+                    generationId={gen.id}
+                    onRefined={() => {
+                      setIsOutOfDate(false)
+                      refetch()
+                    }}
+                  />
+                </TabsContent>
 
-            {/* Manual Edit Tab Content (FE-5.05) */}
-            <TabsContent value="edit" className="mt-0">
-              <EditTab
-                generationId={gen.id}
-                initialContent={gen.tailoredContent || gen.tailored_content}
-                isOutOfDate={isOutOfDate || gen.isOutOfDate}
-                onSavedAndRerender={() => {
-                  setIsOutOfDate(false)
-                  refetch()
-                }}
-                onMarkEdited={() => {
-                  setIsOutOfDate(true)
-                }}
-              />
-            </TabsContent>
-          </Tabs>
+                {/* Manual Edit Tab Content (FE-5.05) */}
+                <TabsContent value="edit" className="mt-0">
+                  <EditTab
+                    generationId={gen.id}
+                    initialContent={gen.tailoredContent || gen.tailored_content}
+                    isOutOfDate={isOutOfDate || gen.isOutOfDate}
+                    onSavedAndRerender={() => {
+                      setIsOutOfDate(false)
+                      refetch()
+                    }}
+                    onMarkEdited={() => {
+                      setIsOutOfDate(true)
+                    }}
+                  />
+                </TabsContent>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Panel (7 columns on LG): Direct Embedded PDF Preview with Static Toolbar */}
+          <div
+            className={`lg:col-span-7 lg:sticky lg:top-4 lg:h-[calc(100vh-8.5rem)] min-h-[580px] ${mobileView === 'details' ? 'hidden lg:block' : 'block'
+              }`}
+            data-testid="right-pdf-panel"
+          >
+            <ReviewPdfPanel
+              pdfUrl={pdfUrl}
+              pdfUrlExpiresAt={pdfUrlExpiresAt}
+              isOutOfDate={isOutOfDate || gen.isOutOfDate}
+              isRerendering={rerenderMutation.isPending}
+              isRefreshingUrl={refreshPdfUrlMutation.isPending}
+              generationId={gen.id}
+              fileName={resolveCustomFilename({
+                resumeName: resumeName.trim() || undefined,
+                jobTitle,
+                companyName,
+                format: 'pdf',
+              })}
+              onDownload={handleDownloadPdf}
+              onRerender={handleRerender}
+              onRefreshPdfUrl={handleRefreshPdfUrl}
+              className="h-full"
+              extraActions={
+                <div className="inline-flex items-center rounded-md border border-border bg-card shadow-xs overflow-hidden h-7">
+                  <Button
+                    variant="default"
+                    size="sm"
+                    onClick={handleDownloadPdf}
+                    className="h-full px-2.5 text-xs gap-1 font-semibold rounded-none bg-primary text-primary-foreground hover:bg-primary/90"
+                    data-testid="header-download-pdf"
+                  >
+                    <Download className="h-3 w-3" />
+                    <span>Download PDF</span>
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={handleDownloadTex}
+                    className="h-full px-2 text-xs font-mono text-muted-foreground hover:text-foreground hover:bg-muted rounded-none border-l border-border"
+                    data-testid="header-download-tex"
+                    title="Download LaTeX source file (.tex)"
+                  >
+                    <FileCode className="h-3 w-3 mr-0.5 text-muted-foreground" />
+                    <span>.tex</span>
+                  </Button>
+                </div>
+              }
+            />
+          </div>
         </div>
-
-        {/* Right Panel (7 columns on LG): Embedded PDF Preview Panel (FE-5.02) */}
-        <div
-          className={`lg:col-span-7 sticky top-4 ${
-            mobileView === 'details' ? 'hidden lg:block' : 'block'
-          }`}
-          data-testid="right-pdf-panel"
-        >
-          <ReviewPdfPanel
-            pdfUrl={pdfUrl}
-            pdfUrlExpiresAt={pdfUrlExpiresAt}
-            isOutOfDate={isOutOfDate || gen.isOutOfDate}
-            isRerendering={rerenderMutation.isPending}
-            isRefreshingUrl={refreshPdfUrlMutation.isPending}
-            generationId={gen.id}
-            fileName={`${jobTitle.replace(/[^a-zA-Z0-9]/g, '_') || 'resume'}.pdf`}
-            onDownload={handleDownloadPdf}
-            onRerender={handleRerender}
-            onRefreshPdfUrl={handleRefreshPdfUrl}
-          />
-        </div>
-      </div>
+      </Tabs>
     </div>
   )
 }

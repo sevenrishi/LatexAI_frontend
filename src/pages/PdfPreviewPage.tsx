@@ -37,6 +37,7 @@ export function PdfPreviewPage() {
   const atsOverallScore =
     gen?.atsScore?.overall ?? gen?.atsScore?.score ?? gen?.ats_score?.score ?? 0
   const pdfUrl = gen?.compiledPdfUrl || gen?.pdfUrl
+  const customResumeName = searchParams.get('name') || (id ? localStorage.getItem(`resume_name_${id}`) : null) || undefined
   const fileName = `${jobTitle.replace(/[^a-zA-Z0-9]/g, '_') || 'Resume'}.pdf`
 
   // Automatic download and tab closure when opened with ?download=true
@@ -55,6 +56,7 @@ export function PdfPreviewPage() {
           format: 'pdf',
           jobTitle,
           companyName,
+          resumeName: customResumeName,
           fallbackPdfUrl: targetPdfUrl,
         })
         setDownloadStatus('completed')
@@ -73,7 +75,7 @@ export function PdfPreviewPage() {
     }
 
     triggerAndClose()
-  }, [isAutoDownload, id, generation, gen, jobTitle, companyName])
+  }, [isAutoDownload, id, generation, gen, jobTitle, companyName, customResumeName])
 
   const handleDownloadPdf = async () => {
     if (!id || !generation) return
@@ -83,6 +85,7 @@ export function PdfPreviewPage() {
         format: 'pdf',
         jobTitle,
         companyName,
+        resumeName: customResumeName,
         fallbackPdfUrl: pdfUrl,
       })
     } catch {
@@ -98,6 +101,7 @@ export function PdfPreviewPage() {
         format: 'tex',
         jobTitle,
         companyName,
+        resumeName: customResumeName,
         fallbackLatexSource: gen.latexSource || gen.latex_code,
       })
     } catch {
