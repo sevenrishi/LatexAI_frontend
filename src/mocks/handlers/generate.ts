@@ -135,7 +135,7 @@ export const generateHandlers = [
       )
     }
 
-    const newId = `gen_mock_${Date.now().toString(36)}`
+    const newId = `res-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`
 
     return HttpResponse.json({
       success: true,
