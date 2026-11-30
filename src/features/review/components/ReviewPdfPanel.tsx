@@ -131,7 +131,7 @@ export function ReviewPdfPanel({
         </div>
 
         {/* Content Area with Out-of-Date Overlay (FE-5.02) */}
-        <CardContent className="p-0 flex-1 relative min-h-[580px] flex flex-col bg-muted/10 overflow-hidden">
+        <CardContent className="p-0 flex-1 relative min-h-0 flex flex-col bg-muted/10 overflow-hidden">
           {/* Out of Date Floating Warning Banner */}
           {isOutOfDate && !isOverlayActive && (
             <div

@@ -301,14 +301,14 @@ export function ReviewPage() {
         className="w-full"
       >
         {/* Dual-Panel View Layout - 5 cols (Left) / 7 cols (Right) (FE-5.01) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start lg:h-[calc(100vh-12rem)]">
           {/* Left Panel (5 columns on LG): Static Tab Navigation + Scrollable Content */}
           <div
-            className={`lg:col-span-5 lg:sticky lg:top-4 lg:self-start lg:h-[calc(100vh-8.5rem)] min-h-[580px] ${mobileView === 'pdf' ? 'hidden lg:block' : 'block'
+            className={`lg:col-span-5 lg:h-full lg:min-h-0 overflow-hidden ${mobileView === 'pdf' ? 'hidden lg:block' : 'block'
               }`}
             data-testid="left-review-panel"
           >
-            <div className="flex flex-col h-full">
+            <div className="flex flex-col h-full min-h-0 overflow-hidden">
               {/* Static Unscrollable Tabs Row (Height 38px, matches right toolbar exactly) */}
               <div className="shrink-0 mb-3 select-none">
                 <TabsList className="grid grid-cols-3 w-full h-[38px] p-1 bg-muted/70 border border-border/60 shadow-xs rounded-lg">
@@ -340,7 +340,7 @@ export function ReviewPage() {
               </div>
 
               {/* Scrollable Content Container (Tabs stay static at top) */}
-              <div className="flex-1 overflow-y-auto pr-1 space-y-3">
+              <div className="flex-1 overflow-y-auto min-h-0 pr-1 space-y-3">
                 {/* ATS Score Tab Content (FE-5.03) */}
                 <TabsContent value="ats" className="mt-0">
                   <AtsScoreTab
@@ -388,7 +388,7 @@ export function ReviewPage() {
 
           {/* Right Panel (7 columns on LG): Direct Embedded PDF Preview with Static Toolbar */}
           <div
-            className={`lg:col-span-7 lg:sticky lg:top-4 lg:h-[calc(100vh-8.5rem)] min-h-[580px] ${mobileView === 'details' ? 'hidden lg:block' : 'block'
+            className={`lg:col-span-7 lg:h-full lg:min-h-0 overflow-hidden ${mobileView === 'details' ? 'hidden lg:block' : 'block'
               }`}
             data-testid="right-pdf-panel"
           >

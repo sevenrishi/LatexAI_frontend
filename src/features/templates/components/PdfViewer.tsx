@@ -306,7 +306,7 @@ export function PdfViewer({
         {/* PDF Canvas Viewport */}
         <div
           ref={containerRef}
-          className="flex-1 overflow-auto p-4 flex justify-center items-start min-h-[480px] bg-neutral-900/5 dark:bg-neutral-950/40"
+          className="flex-1 overflow-auto p-4 flex justify-center items-start min-h-0 bg-neutral-900/5 dark:bg-neutral-950/40"
         >
           {error ? (
             <div className="flex flex-col items-center justify-center p-8 text-center max-w-md my-auto">
