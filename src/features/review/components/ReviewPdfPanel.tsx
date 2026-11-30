@@ -2,6 +2,7 @@ import { useState, useCallback, useEffect, useRef } from 'react'
 import {
   RefreshCw,
   AlertTriangle,
+  Loader2,
 } from 'lucide-react'
 import { Card, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
@@ -164,19 +165,11 @@ export function ReviewPdfPanel({
           {/* Dedicated PDF Section Compiling Overlay */}
           {isOverlayActive && (
             <div
-              className="absolute inset-0 z-30 flex flex-col items-center justify-center bg-background/85 backdrop-blur-xs transition-all animate-in fade-in duration-200"
+              className="absolute inset-0 z-30 flex items-center justify-center bg-background/50 backdrop-blur-xs transition-all animate-in fade-in duration-200"
               data-testid="pdf-compiling-overlay"
             >
-              <div className="flex flex-col items-center gap-3.5 p-6 rounded-2xl bg-card border border-border/80 shadow-xl text-center max-w-sm mx-4">
-                <div className="h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
-                  <RefreshCw className="h-6 w-6 animate-spin text-primary" />
-                </div>
-                <div className="space-y-1">
-                  <h4 className="text-sm font-bold text-foreground">Compiling Resume PDF</h4>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
-                    Rendering publication-grade LaTeX document with verified typography and ATS styling.
-                  </p>
-                </div>
+              <div className="h-12 w-12 rounded-full bg-background/90 border border-border/80 shadow-lg flex items-center justify-center text-primary">
+                <Loader2 className="h-6 w-6 animate-spin text-primary" />
               </div>
             </div>
           )}
