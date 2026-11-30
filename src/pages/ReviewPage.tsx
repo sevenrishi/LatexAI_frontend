@@ -39,6 +39,7 @@ export function ReviewPage() {
 
   // Local out-of-date state (triggered by edits or simulated edits)
   const [isOutOfDate, setIsOutOfDate] = useState(false)
+  const [isPdfCompiling, setIsPdfCompiling] = useState(false)
 
   // Editable resume name auto-initialized from job title and company
   const [resumeName, setResumeName] = useState('')
@@ -71,11 +72,14 @@ export function ReviewPage() {
   const handleRerender = async () => {
     if (!id) return
     try {
+      setIsPdfCompiling(true)
       await rerenderMutation.mutateAsync(id)
       setIsOutOfDate(false)
       toast.success('Resume re-rendered and compiled successfully!')
     } catch {
       toast.error('Failed to re-render resume')
+    } finally {
+      setIsPdfCompiling(false)
     }
   }
 
@@ -124,8 +128,8 @@ export function ReviewPage() {
     }
   }
 
-  // Loading skeleton state
-  if (isLoading) {
+  // Loading skeleton state (only on initial load before generation data is cached)
+  if (isLoading && !generation) {
     return (
       <div className="space-y-6 max-w-7xl mx-auto" data-testid="review-loading-skeleton">
         <div className="flex flex-col sm:flex-row justify-between gap-4">
@@ -347,6 +351,8 @@ export function ReviewPage() {
                   <ChangesTab
                     changesData={gen.changes || gen.change_summary}
                     generationId={gen.id}
+                    onStartCompiling={() => setIsPdfCompiling(true)}
+                    onFinishCompiling={() => setIsPdfCompiling(false)}
                     onRefined={() => {
                       setIsOutOfDate(false)
                       refetch()
@@ -360,6 +366,8 @@ export function ReviewPage() {
                     generationId={gen.id}
                     initialContent={gen.tailoredContent || gen.tailored_content}
                     isOutOfDate={isOutOfDate || gen.isOutOfDate}
+                    onStartCompiling={() => setIsPdfCompiling(true)}
+                    onFinishCompiling={() => setIsPdfCompiling(false)}
                     onSavedAndRerender={() => {
                       setIsOutOfDate(false)
                       refetch()
@@ -383,7 +391,7 @@ export function ReviewPage() {
               pdfUrl={pdfUrl}
               pdfUrlExpiresAt={pdfUrlExpiresAt}
               isOutOfDate={isOutOfDate || gen.isOutOfDate}
-              isRerendering={rerenderMutation.isPending}
+              isRerendering={isPdfCompiling || rerenderMutation.isPending}
               isRefreshingUrl={refreshPdfUrlMutation.isPending}
               generationId={gen.id}
               fileName={resolveCustomFilename({

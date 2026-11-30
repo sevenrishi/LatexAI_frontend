@@ -25,6 +25,8 @@ export interface ChangesTabProps {
   changesData?: ChangesData
   generationId?: string
   onRefined?: () => void
+  onStartCompiling?: () => void
+  onFinishCompiling?: () => void
   className?: string
 }
 
@@ -32,6 +34,8 @@ export function ChangesTab({
   changesData,
   generationId,
   onRefined,
+  onStartCompiling,
+  onFinishCompiling,
   className = '',
 }: ChangesTabProps) {
   const [promptText, setPromptText] = useState('')
@@ -56,6 +60,7 @@ export function ChangesTab({
     }
 
     try {
+      onStartCompiling?.()
       await refineMutation.mutateAsync({ id: generationId, prompt: text })
       setPromptText('')
       toast.success('Resume refined with AI! Updated diffs and PDF recompiled.')
@@ -66,6 +71,8 @@ export function ChangesTab({
         err?.message ||
         'Failed to refine resume with AI.'
       toast.error(msg)
+    } finally {
+      onFinishCompiling?.()
     }
   }
   // Default fallback data if changesData is not provided in generation

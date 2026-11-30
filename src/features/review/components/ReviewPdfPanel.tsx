@@ -99,7 +99,7 @@ export function ReviewPdfPanel({
         {/* Content Area with Out-of-Date Overlay (FE-5.02) */}
         <CardContent className="p-0 flex-1 relative min-h-[580px] flex flex-col bg-muted/10 overflow-hidden">
           {/* Out of Date Floating Warning Banner */}
-          {isOutOfDate && (
+          {isOutOfDate && !isRerendering && (
             <div
               className="absolute top-3 left-3 right-3 z-20 p-2.5 rounded-lg bg-amber-500/90 text-amber-950 backdrop-blur-md shadow-md border border-amber-600/30 flex items-center justify-between gap-3 animate-in slide-in-from-top-2 duration-200"
               data-testid="out-of-date-overlay"
@@ -125,6 +125,26 @@ export function ReviewPdfPanel({
                   {isRerendering ? 'Compiling...' : 'Re-render'}
                 </Button>
               )}
+            </div>
+          )}
+
+          {/* Dedicated PDF Section Compiling Overlay */}
+          {isRerendering && (
+            <div
+              className="absolute inset-0 z-30 flex flex-col items-center justify-center bg-background/85 backdrop-blur-xs transition-all animate-in fade-in duration-200"
+              data-testid="pdf-compiling-overlay"
+            >
+              <div className="flex flex-col items-center gap-3.5 p-6 rounded-2xl bg-card border border-border/80 shadow-xl text-center max-w-sm mx-4">
+                <div className="h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                  <RefreshCw className="h-6 w-6 animate-spin text-primary" />
+                </div>
+                <div className="space-y-1">
+                  <h4 className="text-sm font-bold text-foreground">Compiling Resume PDF</h4>
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    Rendering publication-grade LaTeX document with verified typography and ATS styling.
+                  </p>
+                </div>
+              </div>
             </div>
           )}
 

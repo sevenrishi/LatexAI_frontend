@@ -34,6 +34,8 @@ export interface EditTabProps {
   isOutOfDate?: boolean
   onSavedAndRerender?: () => void
   onMarkEdited?: () => void
+  onStartCompiling?: () => void
+  onFinishCompiling?: () => void
   className?: string
 }
 
@@ -186,6 +188,8 @@ export function EditTab({
   isOutOfDate = false,
   onSavedAndRerender,
   onMarkEdited,
+  onStartCompiling,
+  onFinishCompiling,
   className = '',
 }: EditTabProps) {
   // Local form state with defensive normalization
@@ -324,6 +328,7 @@ export function EditTab({
   const handleSaveAndRerender = async () => {
     if (!generationId) return
     try {
+      onStartCompiling?.()
       // Build safe payload compatible with both backend & frontend schemas
       const payload = {
         summary: content.summary,
@@ -366,6 +371,8 @@ export function EditTab({
         err?.message ||
         'Failed to save changes or recompile resume.'
       toast.error(msg)
+    } finally {
+      onFinishCompiling?.()
     }
   }
 
@@ -373,6 +380,7 @@ export function EditTab({
   const handleConfirmReset = async () => {
     if (!generationId) return
     try {
+      onStartCompiling?.()
       await resetMutation.mutateAsync(generationId)
       await rerenderMutation.mutateAsync(generationId)
       setContent(normalizeTailoredContent(initialContent))
@@ -382,6 +390,8 @@ export function EditTab({
       onSavedAndRerender?.()
     } catch {
       toast.error('Failed to reset content.')
+    } finally {
+      onFinishCompiling?.()
     }
   }
 
