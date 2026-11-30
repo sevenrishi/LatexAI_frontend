@@ -5,13 +5,11 @@ import {
   Download,
   FileCode,
   Sparkles,
-  CheckCircle2,
   RefreshCw,
   RotateCcw,
   AlertCircle,
   Layers,
   Edit3,
-  ExternalLink,
 } from 'lucide-react'
 import { Card, CardTitle, CardDescription } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
@@ -38,9 +36,6 @@ export function ReviewPage() {
 
   // Mobile layout view selector ('details' vs 'pdf')
   const [mobileView, setMobileView] = useState<'details' | 'pdf'>('details')
-
-  // Expand PDF to full-width (focus mode)
-  const [isPdfExpanded, setIsPdfExpanded] = useState(false)
 
   // Local out-of-date state (triggered by edits or simulated edits)
   const [isOutOfDate, setIsOutOfDate] = useState(false)
@@ -188,7 +183,6 @@ export function ReviewPage() {
   const gen = generation as any
   const jobTitle = gen.jobTitle || gen.job_title || 'Target Position'
   const companyName = gen.companyName || gen.company_name || 'Target Company'
-  const templateName = gen.templateName || (gen.template_id === 'tpl_minimal_tech' ? 'Minimal Tech' : 'ATS Single Column')
   const atsOverallScore = gen.atsScore?.overall ?? gen.atsScore?.score ?? gen.ats_score?.score ?? 0
   const pdfUrl = gen.compiledPdfUrl || gen.pdfUrl
   const pdfUrlExpiresAt = gen.pdfUrlExpiresAt

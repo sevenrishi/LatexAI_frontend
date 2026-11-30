@@ -2,14 +2,10 @@ import { useState, useCallback, useEffect } from 'react'
 import {
   RefreshCw,
   AlertTriangle,
-  FileCode,
-  Maximize2,
-  Minimize2,
 } from 'lucide-react'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
+import { TooltipProvider } from '@/components/ui/tooltip'
 import { PdfViewer } from '@/features/templates/components/PdfViewer'
 import { toast } from 'sonner'
 
@@ -37,13 +33,13 @@ export function ReviewPdfPanel({
   isRerendering = false,
   isRefreshingUrl = false,
   fileName = 'tailored-resume.pdf',
-  generationId,
-  onDownload,
+  generationId: _generationId,
+  onDownload: _onDownload,
   onRerender,
   onRefreshPdfUrl,
   className = '',
-  isExpanded = false,
-  onToggleExpand,
+  isExpanded: _isExpanded = false,
+  onToggleExpand: _onToggleExpand,
   extraActions,
 }: ReviewPdfPanelProps) {
   const [hasAutoRefreshed, setHasAutoRefreshed] = useState(false)

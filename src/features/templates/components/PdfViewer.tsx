@@ -65,7 +65,7 @@ export function PdfViewer({
   const [rotation, setRotation] = useState<number>(0)
   const [_loading, setLoading] = useState<boolean>(true)
   const [error, setError] = useState<string | null>(null)
-  const [containerWidth, setContainerWidth] = useState<number>(600)
+  const [_containerWidth, setContainerWidth] = useState<number>(600)
   const containerRef = useRef<HTMLDivElement>(null)
 
   const fitWidth = useCallback(() => {
