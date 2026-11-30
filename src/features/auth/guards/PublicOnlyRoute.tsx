@@ -1,6 +1,6 @@
 import { Navigate, Outlet, useLocation, useSearchParams } from 'react-router-dom'
 import { useAuthStore } from '@/store/authStore'
-import { Loader2 } from 'lucide-react'
+import { ScreenLoader } from '@/components/common/ScreenLoader'
 
 export function PublicOnlyRoute() {
   const [searchParams] = useSearchParams()
@@ -8,13 +8,7 @@ export function PublicOnlyRoute() {
   const { session, user, onboardingCompleted, isLoading } = useAuthStore()
 
   if (isLoading) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-background">
-        <div className="flex flex-col items-center gap-3">
-          <Loader2 className="h-8 w-8 animate-spin text-primary" />
-        </div>
-      </div>
-    )
+    return <ScreenLoader />
   }
 
   if (session && user) {

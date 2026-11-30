@@ -9,17 +9,10 @@ import { OnboardingGuard } from '@/features/auth/guards/OnboardingGuard'
 import { PublicOnlyRoute } from '@/features/auth/guards/PublicOnlyRoute'
 import { ErrorBoundary } from '@/components/common/ErrorBoundary'
 import { ScrollRestoration } from '@/components/common/ScrollRestoration'
-import { Loader2 } from 'lucide-react'
+import { ScreenLoader } from '@/components/common/ScreenLoader'
 
 // Page Loader Suspense Fallback
-const PageLoader = () => (
-  <div className="flex min-h-[50vh] items-center justify-center">
-    <div className="flex flex-col items-center gap-2">
-      <Loader2 className="h-6 w-6 animate-spin text-primary" />
-      <span className="text-xs text-muted-foreground">Loading...</span>
-    </div>
-  </div>
-)
+const PageLoader = () => <ScreenLoader fullScreen={false} className="min-h-[70vh]" />
 
 const withSuspense = (Component: React.ComponentType) => (
   <Suspense fallback={<PageLoader />}>

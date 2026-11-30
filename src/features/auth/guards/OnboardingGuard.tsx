@@ -1,6 +1,6 @@
 import { Navigate, Outlet } from 'react-router-dom'
 import { useAuthStore } from '@/store/authStore'
-import { Loader2 } from 'lucide-react'
+import { ScreenLoader } from '@/components/common/ScreenLoader'
 
 export interface OnboardingGuardProps {
   requireCompleted?: boolean
@@ -10,14 +10,7 @@ export function OnboardingGuard({ requireCompleted = true }: OnboardingGuardProp
   const { session, user, onboardingCompleted, isLoading } = useAuthStore()
 
   if (isLoading) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-background">
-        <div className="flex flex-col items-center gap-3">
-          <Loader2 className="h-8 w-8 animate-spin text-primary" />
-          <p className="text-sm text-muted-foreground animate-pulse">Loading profile...</p>
-        </div>
-      </div>
-    )
+    return <ScreenLoader message="Loading profile..." />
   }
 
   // Not logged in is handled by ProtectedRoute
