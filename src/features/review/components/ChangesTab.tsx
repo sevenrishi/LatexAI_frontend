@@ -7,9 +7,7 @@ import {
   ChevronRight,
   TrendingUp,
   FileCheck,
-  ArrowRight,
   Tag,
-  AlertCircle,
   Wand2,
   Loader2,
 } from 'lucide-react'
@@ -254,34 +252,30 @@ export function ChangesTab({
     switch (changeType) {
       case 'keyword_injected':
         return (
-          <Badge variant="outline" className="text-[11px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 gap-1 font-medium">
-            <Tag className="h-3 w-3" /> Keyword Injected
+          <Badge variant="outline" className="text-[10px] py-0 h-4 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 gap-1 font-medium">
+            <Tag className="h-2.5 w-2.5" /> Keyword
           </Badge>
         )
       case 'metric_quantified':
         return (
-          <Badge variant="outline" className="text-[11px] bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30 gap-1 font-medium">
-            <TrendingUp className="h-3 w-3" /> Metric Quantified
+          <Badge variant="outline" className="text-[10px] py-0 h-4 bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30 gap-1 font-medium">
+            <TrendingUp className="h-2.5 w-2.5" /> Quantified
           </Badge>
         )
       case 'verb_strengthened':
         return (
-          <Badge variant="outline" className="text-[11px] bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30 gap-1 font-medium">
-            <Sparkles className="h-3 w-3" /> Stronger Verb
+          <Badge variant="outline" className="text-[10px] py-0 h-4 bg-primary/10 text-primary border-primary/20 gap-1 font-medium">
+            <Sparkles className="h-2.5 w-2.5" /> Action Verb
           </Badge>
         )
       default:
-        return (
-          <Badge variant="outline" className="text-[11px] bg-muted/60 text-muted-foreground border-border/80">
-            Rephrased
-          </Badge>
-        )
+        return null
     }
   }
 
   return (
-    <div className={`space-y-6 ${className}`} data-testid="changes-tab-preview">
-      <div className="space-y-6" data-testid="changes-tab">
+    <div className={`space-y-4 ${className}`} data-testid="changes-tab-preview">
+      <div className="space-y-4" data-testid="changes-tab">
       {/* 0. Prompt AI to Modify Resume (Compact & Modern) */}
       <Card
         className="border-primary/30 bg-gradient-to-br from-primary/5 via-card to-background shadow-xs overflow-hidden"
@@ -359,67 +353,47 @@ export function ChangesTab({
         </CardContent>
       </Card>
 
-      {/* 1. Stats Bar */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs" data-testid="changes-stats-bar">
-        <div className="p-3.5 rounded-xl bg-card border border-border/70 shadow-xs space-y-1">
-          <span className="text-muted-foreground text-[11px] block">Bullets Tailored</span>
-          <span className="font-mono text-xl font-bold text-foreground">
+      {/* 1. Compact Stats Bar */}
+      <div
+        className="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-card border border-border/60 shadow-xs text-xs overflow-x-auto"
+        data-testid="changes-stats-bar"
+      >
+        <div className="flex items-center gap-1.5 shrink-0">
+          <span className="text-[11px] text-muted-foreground">Bullets Tailored:</span>
+          <span className="font-mono font-bold text-foreground">
             {data.stats.bulletsTailored} / {data.stats.totalBullets}
           </span>
-          <span className="text-[10px] text-emerald-600 dark:text-emerald-400 flex items-center gap-1 font-medium">
-            <CheckCircle2 className="h-3 w-3" /> 100% targeted
-          </span>
         </div>
-
-        <div className="p-3.5 rounded-xl bg-card border border-border/70 shadow-xs space-y-1">
-          <span className="text-muted-foreground text-[11px] block">Keywords Added</span>
-          <span className="font-mono text-xl font-bold text-emerald-600 dark:text-emerald-400">
+        <div className="h-3 w-px bg-border/60 shrink-0" />
+        <div className="flex items-center gap-1.5 shrink-0">
+          <span className="text-[11px] text-muted-foreground">Keywords Added:</span>
+          <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">
             +{data.stats.keywordsAdded}
           </span>
-          <span className="text-[10px] text-muted-foreground">From target JD</span>
         </div>
-
-        <div className="p-3.5 rounded-xl bg-card border border-border/70 shadow-xs space-y-1">
-          <span className="text-muted-foreground text-[11px] block">Metrics Highlighted</span>
-          <span className="font-mono text-xl font-bold text-amber-600 dark:text-amber-400">
-            {data.stats.metricsBoosted}
-          </span>
-          <span className="text-[10px] text-muted-foreground">Quantified outcomes</span>
-        </div>
-
-        <div className="p-3.5 rounded-xl bg-card border border-border/70 shadow-xs space-y-1">
-          <span className="text-muted-foreground text-[11px] block">Fact Grounding</span>
-          <span className="font-mono text-xl font-bold text-primary">
+        <div className="h-3 w-px bg-border/60 shrink-0" />
+        <div className="flex items-center gap-1.5 shrink-0">
+          <span className="text-[11px] text-muted-foreground">Fact Grounding:</span>
+          <span className="font-mono font-bold text-primary">
             {data.stats.factGroundingPercent}%
-          </span>
-          <span className="text-[10px] text-primary flex items-center gap-1 font-medium">
-            <ShieldCheck className="h-3 w-3" /> 0 hallucinations
           </span>
         </div>
       </div>
 
       {/* 2. AI Tailoring Strategy Notes */}
-      <Card className="border-border/70 shadow-xs" data-testid="tailoring-strategy-card">
-        <CardHeader className="pb-3">
-          <div className="flex items-center justify-between">
-            <CardTitle className="text-base font-bold flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-primary" />
-              <span>AI Tailoring Strategy &amp; Rationale</span>
-            </CardTitle>
-            <Badge variant="outline" className="text-xs bg-primary/10 text-primary border-primary/20">
-              Deterministic Grounding
-            </Badge>
-          </div>
-          <CardDescription className="text-xs">
-            Summary of how your profile experience was adapted to maximize ATS keyword density and relevance
-          </CardDescription>
+      <Card className="border-border/60 shadow-xs" data-testid="tailoring-strategy-card">
+        <CardHeader className="p-3 pb-1.5">
+          <CardTitle className="text-xs font-semibold flex items-center gap-1.5 text-foreground">
+            <Sparkles className="h-3.5 w-3.5 text-primary" />
+            <span>Tailoring Strategy</span>
+          </CardTitle>
         </CardHeader>
-        <CardContent className="space-y-2.5">
-          <ul className="space-y-2 text-xs">
+        <CardContent className="p-3 pt-0">
+          <ul className="space-y-1 text-xs">
             {(data.tailoringNotes || []).map((note, index) => (
-              <li key={index} className="flex items-start gap-2 text-foreground/90">
-                <span className="h-1.5 w-1.5 rounded-full bg-primary mt-1.5 shrink-0" />
-                <span className="leading-relaxed">{note}</span>
+              <li key={index} className="flex items-start gap-2 text-muted-foreground text-[11px] leading-relaxed">
+                <span className="h-1.5 w-1.5 rounded-full bg-primary/70 mt-1.5 shrink-0" />
+                <span>{note}</span>
               </li>
             ))}
           </ul>
@@ -451,7 +425,7 @@ export function ChangesTab({
               <button
                 type="button"
                 onClick={() => toggleRole(role.roleId)}
-                className="w-full flex items-center justify-between p-4 text-left hover:bg-muted/40 transition-colors"
+                className="w-full flex items-center justify-between p-3.5 text-left hover:bg-muted/30 transition-colors"
                 aria-expanded={isOpen}
                 data-testid={`accordion-trigger-${role.roleId}`}
               >
@@ -485,74 +459,68 @@ export function ChangesTab({
 
               {/* Accordion Content */}
               {isOpen && (
-                <CardContent className="p-4 pt-1 border-t border-border/60 space-y-4 bg-muted/10">
-                  {(role.bullets || []).map((bullet: BulletDiff, bIdx: number) => (
-                    <div
-                      key={bullet.id}
-                      className="p-3.5 rounded-lg bg-card border border-border/70 space-y-3 text-xs shadow-xs"
-                      data-testid={`bullet-diff-${bullet.id}`}
-                    >
-                      {/* Bullet Tag & Traceability header */}
-                      <div className="flex items-center justify-between gap-2 flex-wrap pb-2 border-b border-border/50">
-                        <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="text-[11px] font-mono text-muted-foreground font-semibold">
-                            Bullet #{bIdx + 1}
-                          </span>
+                <CardContent className="p-3 pt-1 border-t border-border/50 space-y-2.5 bg-muted/5">
+                  {(role.bullets || []).map((bullet: BulletDiff) => {
+                    const isChanged = Boolean(
+                      bullet.original &&
+                      bullet.tailored &&
+                      bullet.original.trim().toLowerCase() !== bullet.tailored.trim().toLowerCase()
+                    )
+
+                    return (
+                      <div
+                        key={bullet.id}
+                        className="p-3 rounded-lg bg-card border border-border/60 space-y-2 text-xs shadow-xs"
+                        data-testid={`bullet-diff-${bullet.id}`}
+                      >
+                        {/* Tailored bullet as primary content */}
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="space-y-1.5 flex-1 min-w-0">
+                            <div className="flex items-start gap-2">
+                              <span className="h-1.5 w-1.5 rounded-full bg-primary mt-1.5 shrink-0" />
+                              <p className="text-xs font-medium text-foreground leading-relaxed">
+                                {bullet.tailored}
+                              </p>
+                            </div>
+
+                            {/* Clean Before/After comparison: only when bullet actually changed */}
+                            {isChanged ? (
+                              <div className="pl-3.5 text-[11px] text-muted-foreground/70 leading-relaxed">
+                                <span className="text-[10px] uppercase font-semibold text-muted-foreground/50 mr-1.5">
+                                  Original:
+                                </span>
+                                <span className="line-through decoration-muted-foreground/35">
+                                  {bullet.original}
+                                </span>
+                              </div>
+                            ) : bullet.original ? (
+                              <span className="sr-only">{bullet.original}</span>
+                            ) : null}
+                          </div>
+
                           {getChangeTypeBadge(bullet.changeType)}
                         </div>
 
-                        {bullet.isTraceable && (
-                          <div className="flex items-center gap-1 text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">
-                            <ShieldCheck className="h-3.5 w-3.5" />
-                            <span>Verified Source</span>
+                        {/* Injected Keywords Chips */}
+                        {bullet.keywordsInjected && bullet.keywordsInjected.length > 0 && (
+                          <div className="flex items-center gap-1.5 flex-wrap pl-3.5 pt-0.5">
+                            <span className="text-[10px] text-muted-foreground/50 font-semibold uppercase tracking-wider">
+                              Added:
+                            </span>
+                            {bullet.keywordsInjected.map((kw) => (
+                              <Badge
+                                key={kw}
+                                variant="outline"
+                                className="text-[10px] font-mono py-0 h-4 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/25"
+                              >
+                                +{kw}
+                              </Badge>
+                            ))}
                           </div>
                         )}
                       </div>
-
-                      {/* Side-by-side or stacked Before / After */}
-                      <div className="space-y-2">
-                        {/* Original Bullet */}
-                        <div className="p-2.5 rounded-md bg-rose-500/5 border border-rose-500/20 text-foreground/80 space-y-1">
-                          <div className="flex items-center gap-1.5 text-[10px] font-semibold tracking-wider text-rose-600 dark:text-rose-400 uppercase">
-                            <span>Original Profile Bullet</span>
-                          </div>
-                          <p className="line-through decoration-rose-500/50 leading-relaxed text-[11px]">
-                            {bullet.original}
-                          </p>
-                        </div>
-
-                        {/* Tailored Bullet */}
-                        <div className="p-2.5 rounded-md bg-emerald-500/5 border border-emerald-500/25 text-foreground space-y-1">
-                          <div className="flex items-center justify-between">
-                            <span className="text-[10px] font-semibold tracking-wider text-emerald-600 dark:text-emerald-400 uppercase flex items-center gap-1">
-                              <ArrowRight className="h-3 w-3" /> Tailored LaTeX Bullet
-                            </span>
-                          </div>
-                          <p className="font-medium leading-relaxed text-[11px]">
-                            {bullet.tailored}
-                          </p>
-                        </div>
-                      </div>
-
-                      {/* Injected Keywords Chips */}
-                      {bullet.keywordsInjected && bullet.keywordsInjected.length > 0 && (
-                        <div className="flex items-center gap-1.5 flex-wrap pt-1">
-                          <span className="text-[10px] text-muted-foreground uppercase tracking-wider font-semibold">
-                            Added Keywords:
-                          </span>
-                          {bullet.keywordsInjected.map((kw) => (
-                            <Badge
-                              key={kw}
-                              variant="outline"
-                              className="text-[10px] font-mono bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/30 py-0"
-                            >
-                              +{kw}
-                            </Badge>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  ))}
+                    )
+                  })}
                 </CardContent>
               )}
             </Card>
@@ -560,57 +528,34 @@ export function ChangesTab({
         })}
       </div>
 
-      {/* 4. Traceability & Zero-Hallucination Audit Panel */}
-      <Card
-        className="border-emerald-500/30 bg-emerald-500/5 shadow-xs"
+      {/* 4. Fact Grounding & Verification Panel */}
+      <div
+        className="rounded-lg border border-border/60 bg-card p-3 space-y-2 text-xs shadow-xs"
         data-testid="traceability-audit-panel"
       >
-        <CardHeader className="pb-3">
-          <div className="flex items-center justify-between">
-            <CardTitle className="text-base font-bold flex items-center gap-2 text-foreground">
-              <ShieldCheck className="h-5 w-5 text-emerald-500" />
-              <span>Fact Grounding &amp; Zero Hallucination Audit</span>
-            </CardTitle>
-            <Badge variant="success" className="text-xs font-semibold gap-1">
-              <CheckCircle2 className="h-3.5 w-3.5" />
-              100% Verified
-            </Badge>
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-1.5">
+            <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
+            <span className="text-xs font-semibold text-foreground">Fact Grounding &amp; Verification</span>
           </div>
-          <CardDescription className="text-xs">
-            Every quantified metric, technology stack tag, and company achievement is mathematically traced back to your verified profile entities.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          <div className="divide-y divide-border/60 rounded-lg border border-border/70 bg-card overflow-hidden text-xs">
-            {(data.traceabilityFlags?.auditTrail || []).map((item, idx) => (
-              <div key={idx} className="p-3 flex items-start justify-between gap-3">
-                <div className="space-y-1">
-                  <p className="font-medium text-foreground text-[11px] leading-relaxed">
-                    "{item.claim}"
-                  </p>
-                  <p className="text-[10px] text-muted-foreground flex items-center gap-1">
-                    <FileCheck className="h-3 w-3 text-primary shrink-0" />
-                    <span>Source: {item.source}</span>
-                  </p>
-                </div>
-                <Badge
-                  variant={item.status === 'VERIFIED' ? 'success' : 'warning'}
-                  className="text-[10px] shrink-0 font-mono"
-                >
-                  {item.status}
-                </Badge>
-              </div>
-            ))}
-          </div>
-
-          <div className="p-3 rounded-lg bg-background/80 border border-border/60 flex items-start gap-2 text-[11px] text-muted-foreground">
-            <AlertCircle className="h-3.5 w-3.5 text-primary mt-0.5 shrink-0" />
-            <span>
-              Our AI tailoring pipeline is strictly prohibited from inventing companies, dates, degrees, or unearned credentials.
-            </span>
-          </div>
-        </CardContent>
-      </Card>
+          <Badge variant="outline" className="text-[10px] py-0 h-4 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20">
+            <CheckCircle2 className="h-2.5 w-2.5 mr-1" />
+            100% Verified
+          </Badge>
+        </div>
+        <div className="divide-y divide-border/40 rounded-md border border-border/50 bg-muted/20 text-xs">
+          {(data.traceabilityFlags?.auditTrail || []).map((item, idx) => (
+            <div key={idx} className="p-2 flex items-start justify-between gap-2">
+              <span className="text-[11px] text-muted-foreground leading-relaxed">
+                "{item.claim}"
+              </span>
+              <span className="text-[10px] text-muted-foreground/60 shrink-0 font-mono">
+                {item.source}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
       </div>
     </div>
   )
