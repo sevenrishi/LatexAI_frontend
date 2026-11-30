@@ -115,21 +115,22 @@ export function AppLayout() {
           mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
         )}
       >
-        <div className="flex items-center justify-between pb-4 border-b border-border">
+        <div className="flex items-center justify-between pb-3 border-b border-border">
           <Link
             to="/dashboard"
             className="flex items-center transition-opacity hover:opacity-90"
             onClick={() => setMobileMenuOpen(false)}
             title="Kolomly"
           >
-            <KolomlyLogo width={130} height={49} />
+            <KolomlyLogo width={98} height={37} />
           </Link>
           <Button
             variant="ghost"
             size="icon"
+            className="h-8 w-8"
             onClick={() => setMobileMenuOpen(false)}
           >
-            <X className="h-5 w-5" />
+            <X className="h-4 w-4" />
           </Button>
         </div>
 
@@ -190,20 +191,20 @@ export function AppLayout() {
       >
         <div
           className={cn(
-            'flex h-16 shrink-0 items-center border-b border-border relative overflow-visible transition-all duration-300',
-            sidebarCollapsed ? 'justify-center px-0' : 'px-4 justify-between'
+            'flex h-12 shrink-0 items-center border-b border-border relative overflow-visible transition-all duration-300',
+            sidebarCollapsed ? 'justify-center px-0' : 'px-3 justify-between'
           )}
         >
-          {/* While collapsed: show only the big K icon (no square box/border) */}
+          {/* While collapsed: show only the compact K icon */}
           {sidebarCollapsed ? (
             <button
               type="button"
               onClick={toggleSidebar}
-              className="flex items-center justify-center cursor-pointer hover:opacity-85 hover:scale-105 transition-all duration-200 p-1 focus:outline-hidden"
+              className="flex items-center justify-center cursor-pointer hover:opacity-85 hover:scale-105 transition-all duration-200 p-0.5 focus:outline-hidden"
               title="Expand sidebar"
               aria-label="Expand sidebar"
             >
-              <KolomlyIcon height={48} />
+              <KolomlyIcon height={34} />
             </button>
           ) : (
             /* While expanded: show only the full Kolomly logo */
@@ -212,7 +213,7 @@ export function AppLayout() {
               className="flex items-center transition-opacity hover:opacity-90"
               title="Kolomly"
             >
-              <KolomlyLogo width={138} height={52} className="block" />
+              <KolomlyLogo width={98} height={37} className="block" />
             </Link>
           )}
 
@@ -223,14 +224,14 @@ export function AppLayout() {
             className={cn(
               'transition-all duration-300 ease-in-out cursor-pointer absolute top-1/2 -translate-y-1/2 z-50',
               sidebarCollapsed
-                ? '-right-3.5 h-7 w-7 rounded-full bg-background border border-border shadow-md hover:bg-accent hover:scale-110 p-0 text-foreground'
-                : 'right-3 h-8 w-8 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted'
+                ? '-right-3 h-6 w-6 rounded-full bg-background border border-border shadow-md hover:bg-accent hover:scale-110 p-0 text-foreground'
+                : 'right-2 h-7 w-7 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted'
             )}
             title={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           >
             <ChevronLeft
               className={cn(
-                'h-4 w-4 transition-transform duration-300 ease-in-out shrink-0',
+                'h-3.5 w-3.5 transition-transform duration-300 ease-in-out shrink-0',
                 sidebarCollapsed ? 'rotate-180' : 'rotate-0'
               )}
             />
@@ -362,27 +363,27 @@ export function AppLayout() {
       <div className="flex flex-1 flex-col min-w-0 h-screen overflow-hidden">
         <NetworkBanner />
         {/* Top Navbar */}
-        <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between border-b border-border bg-background/80 px-4 backdrop-blur-md sm:px-6">
+        <header className="sticky top-0 z-30 flex h-12 shrink-0 items-center justify-between border-b border-border bg-background/80 px-4 backdrop-blur-md sm:px-6">
           <div className="flex items-center gap-3">
             <Button
               variant="ghost"
               size="icon"
-              className="md:hidden"
+              className="h-8 w-8 md:hidden"
               onClick={() => setMobileMenuOpen(true)}
             >
-              <Menu className="h-5 w-5" />
+              <Menu className="h-4 w-4" />
               <span className="sr-only">Open navigation menu</span>
             </Button>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <Button
               variant="ghost"
               size="sm"
               onClick={() => navigate('/help')}
-              className="hidden sm:flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground"
+              className="hidden sm:flex items-center gap-1.5 h-8 px-2.5 text-xs text-muted-foreground hover:text-foreground"
             >
-              <HelpCircle className="h-4 w-4" />
+              <HelpCircle className="h-3.5 w-3.5" />
               <span>Help</span>
             </Button>
             <ThemeToggle />
@@ -390,7 +391,7 @@ export function AppLayout() {
         </header>
 
         {/* Page Content Outlet */}
-        <main id="main-content" tabIndex={-1} className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 focus:outline-none">
+        <main id="main-content" tabIndex={-1} className="flex-1 overflow-y-auto p-3 sm:p-5 lg:px-6 lg:pt-3 lg:pb-2.5 focus:outline-none">
           <div className="mx-auto max-w-7xl">
             <Outlet />
           </div>

@@ -198,7 +198,7 @@ export function ReviewPage() {
 
   return (
     <div
-      className="space-y-2.5 max-w-7xl mx-auto px-2 sm:px-4 py-1 animate-in fade-in duration-300"
+      className="space-y-2 max-w-7xl mx-auto px-1 sm:px-2 py-0 animate-in fade-in duration-300"
       data-testid="review-page"
     >
       {/* Top Header - Tight & Compact with Standard Resume Review Title (FE-5.01) */}
@@ -301,7 +301,7 @@ export function ReviewPage() {
         className="w-full"
       >
         {/* Dual-Panel View Layout - 5 cols (Left) / 7 cols (Right) (FE-5.01) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start lg:h-[calc(100vh-12rem)]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start lg:h-[calc(100vh-7.75rem)]">
           {/* Left Panel (5 columns on LG): Static Tab Navigation + Scrollable Content */}
           <div
             className={`lg:col-span-5 lg:h-full lg:min-h-0 overflow-hidden ${mobileView === 'pdf' ? 'hidden lg:block' : 'block'
