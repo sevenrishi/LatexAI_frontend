@@ -23,18 +23,23 @@ export function TagInput({
 }: TagInputProps) {
   const [inputValue, setInputValue] = useState('')
 
+  const commitPendingInput = () => {
+    if (disabled) return
+    const trimmed = inputValue.trim().replace(/^,+|,+$/g, '')
+    if (trimmed && !value.includes(trimmed)) {
+      if (!maxTags || value.length < maxTags) {
+        onChange([...value, trimmed])
+        setInputValue('')
+      }
+    }
+  }
+
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (disabled) return
 
     if (e.key === 'Enter' || e.key === ',') {
       e.preventDefault()
-      const trimmed = inputValue.trim().replace(/^,+|,+$/g, '')
-      if (trimmed && !value.includes(trimmed)) {
-        if (!maxTags || value.length < maxTags) {
-          onChange([...value, trimmed])
-          setInputValue('')
-        }
-      }
+      commitPendingInput()
     } else if (e.key === 'Backspace' && !inputValue && value.length > 0) {
       onChange(value.slice(0, -1))
     }
@@ -93,6 +98,7 @@ export function TagInput({
           value={inputValue}
           onChange={(e) => setInputValue(e.target.value)}
           onKeyDown={handleKeyDown}
+          onBlur={commitPendingInput}
           onPaste={handlePaste}
           disabled={disabled}
           placeholder={value.length === 0 ? placeholder : ''}

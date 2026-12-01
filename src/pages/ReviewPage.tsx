@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import {
   ArrowLeft,
@@ -68,9 +68,18 @@ export function ReviewPage() {
   // Mutations for re-rendering and refreshing PDF signed URL (FE-5.02)
   const rerenderMutation = useRerenderGeneration()
   const refreshPdfUrlMutation = useRefreshPdfUrl()
+  const pendingSaveHandlerRef = useRef<(() => Promise<void>) | null>(null)
+
+  const handleRegisterSaveHandler = useCallback((handler: (() => Promise<void>) | null) => {
+    pendingSaveHandlerRef.current = handler
+  }, [])
 
   const handleRerender = async () => {
     if (!id) return
+    if (pendingSaveHandlerRef.current) {
+      await pendingSaveHandlerRef.current()
+      return
+    }
     try {
       setIsPdfCompiling(true)
       await rerenderMutation.mutateAsync(id)
@@ -366,11 +375,12 @@ export function ReviewPage() {
                 </TabsContent>
 
                 {/* Manual Edit Tab Content (FE-5.05) */}
-                <TabsContent value="edit" className="mt-0">
+                <TabsContent value="edit" forceMount className="mt-0 data-[state=inactive]:hidden">
                   <EditTab
                     generationId={gen.id}
                     initialContent={gen.tailoredContent || gen.tailored_content}
                     isOutOfDate={isOutOfDate || gen.isOutOfDate}
+                    onRegisterSaveHandler={handleRegisterSaveHandler}
                     onStartCompiling={() => setIsPdfCompiling(true)}
                     onFinishCompiling={() => setIsPdfCompiling(false)}
                     onSavedAndRerender={() => {

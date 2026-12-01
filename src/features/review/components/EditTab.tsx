@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import {
   Save,
   RotateCcw,
@@ -34,6 +34,7 @@ export interface EditTabProps {
   isOutOfDate?: boolean
   onSavedAndRerender?: () => void
   onMarkEdited?: () => void
+  onRegisterSaveHandler?: (handler: (() => Promise<void>) | null) => void
   onStartCompiling?: () => void
   onFinishCompiling?: () => void
   className?: string
@@ -188,6 +189,7 @@ export function EditTab({
   isOutOfDate = false,
   onSavedAndRerender,
   onMarkEdited,
+  onRegisterSaveHandler,
   onStartCompiling,
   onFinishCompiling,
   className = '',
@@ -207,13 +209,12 @@ export function EditTab({
   const isSaving = patchMutation.isPending || rerenderMutation.isPending
   const isResetting = resetMutation.isPending
 
-  // Update local content when initialContent changes
+  // Update local content when initialContent changes, unless user has unsaved edits
   useEffect(() => {
-    if (initialContent) {
+    if (initialContent && !isDirty) {
       setContent(normalizeTailoredContent(initialContent))
-      setIsDirty(false)
     }
-  }, [initialContent])
+  }, [initialContent, isDirty])
 
   const markDirty = () => {
     setIsDirty(true)
@@ -329,33 +330,60 @@ export function EditTab({
     if (!generationId) return
     try {
       onStartCompiling?.()
+      const rawExpList: any[] = Array.isArray((initialContent as any)?.experience)
+        ? (initialContent as any).experience
+        : []
+      const rawProjList: any[] = Array.isArray((initialContent as any)?.projects)
+        ? (initialContent as any).projects
+        : []
+
       // Build safe payload compatible with both backend & frontend schemas
       const payload = {
         summary: content.summary,
-        experience: (content.experience || []).map((r, rIdx) => ({
-          id: r.id || `exp_${rIdx}`,
-          company: r.companyName,
-          companyName: r.companyName,
-          title: r.roleTitle,
-          roleTitle: r.roleTitle,
-          period: r.period,
-          startDate: r.period?.split(/[–-]/)[0]?.trim() || '2022-01',
-          bullets: (r.bullets || []).map((bText, bIdx) => ({
-            id: `b_${r.id || rIdx}_${bIdx}`,
-            text: bText,
-          })),
-        })),
+        experience: (content.experience || []).map((r, rIdx) => {
+          const orig = rawExpList.find((e) => e?.id === r.id) || rawExpList[rIdx]
+          const periodParts = r.period ? r.period.split(/\s*(?:–|—|--)\s*/) : []
+          return {
+            id: r.id || `exp_${rIdx}`,
+            company: r.companyName,
+            companyName: r.companyName,
+            title: r.roleTitle,
+            roleTitle: r.roleTitle,
+            location: orig?.location || undefined,
+            period: r.period,
+            startDate: orig?.startDate || periodParts[0]?.trim() || '2022-01',
+            endDate:
+              orig?.endDate !== undefined
+                ? orig.endDate
+                : periodParts[1] && periodParts[1].trim().toLowerCase() !== 'present'
+                  ? periodParts[1].trim()
+                  : null,
+            current: orig?.current ?? false,
+            bullets: (r.bullets || []).map((bText, bIdx) => ({
+              id: orig?.bullets?.[bIdx]?.id || `b_${r.id || rIdx}_${bIdx}`,
+              sourceBulletId: orig?.bullets?.[bIdx]?.sourceBulletId,
+              text: bText,
+              keywordsMatched: orig?.bullets?.[bIdx]?.keywordsMatched,
+            })),
+          }
+        }),
         skills: content.skills,
-        projects: (content.projects || []).map((p, pIdx) => ({
-          id: p.id || `proj_${pIdx}`,
-          title: p.title,
-          description: (p.bullets || []).join('. '),
-          technologies: p.technologies,
-          techStack: p.technologies
-            ? p.technologies.split(',').map((t) => t.trim()).filter(Boolean)
-            : [],
-          bullets: p.bullets,
-        })),
+        projects: (content.projects || []).map((p, pIdx) => {
+          const orig = rawProjList.find((pr) => pr?.id === p.id) || rawProjList[pIdx]
+          return {
+            id: p.id || `proj_${pIdx}`,
+            title: p.title,
+            role: orig?.role || undefined,
+            description: (p.bullets || []).join('. '),
+            technologies: p.technologies,
+            techStack: p.technologies
+              ? p.technologies.split(',').map((t) => t.trim()).filter(Boolean)
+              : [],
+            bullets: p.bullets,
+            ...(orig?.liveUrl ? { liveUrl: orig.liveUrl } : {}),
+            ...(orig?.repoUrl ? { repoUrl: orig.repoUrl } : {}),
+          }
+        }),
       }
 
       // 1. Patch content
@@ -375,6 +403,21 @@ export function EditTab({
       onFinishCompiling?.()
     }
   }
+
+  const saveHandlerRef = useRef(handleSaveAndRerender)
+  saveHandlerRef.current = handleSaveAndRerender
+
+  useEffect(() => {
+    if (!onRegisterSaveHandler) return
+    if (isDirty) {
+      onRegisterSaveHandler(() => saveHandlerRef.current())
+    } else {
+      onRegisterSaveHandler(null)
+    }
+    return () => {
+      onRegisterSaveHandler(null)
+    }
+  }, [isDirty, onRegisterSaveHandler])
 
   // --- Secondary Action: Reset to AI version ---
   const handleConfirmReset = async () => {

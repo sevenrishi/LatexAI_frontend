@@ -65,17 +65,21 @@ export function TabsTrigger({ value, className, children, ...props }: TabsTrigge
 
 export interface TabsContentProps extends React.HTMLAttributes<HTMLDivElement> {
   value: string
+  forceMount?: boolean
 }
 
-export function TabsContent({ value, className, children, ...props }: TabsContentProps) {
+export function TabsContent({ value, forceMount, className, children, ...props }: TabsContentProps) {
   const ctx = React.useContext(TabsContext)
-  if (ctx?.value !== value) return null
+  const isActive = ctx?.value === value
+  if (!isActive && !forceMount) return null
 
   return (
     <div
       role="tabpanel"
+      hidden={!isActive}
       className={cn(
         'mt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+        !isActive && 'hidden',
         className
       )}
       {...props}
