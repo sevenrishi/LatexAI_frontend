@@ -72,9 +72,9 @@ export function ReviewPdfPanel({
     }
   }, [isPdfLoading, isRerendering])
 
-  const handleDocumentLoaded = () => {
+  const handleDocumentLoaded = useCallback(() => {
     setIsPdfLoading(false)
-  }
+  }, [])
 
   const isOverlayActive = isRerendering || isPdfLoading
 

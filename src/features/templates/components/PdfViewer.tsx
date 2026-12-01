@@ -69,6 +69,13 @@ export function PdfViewer({
   const [error, setError] = useState<string | null>(null)
   const [_containerWidth, setContainerWidth] = useState<number>(600)
   const containerRef = useRef<HTMLDivElement>(null)
+  const onLoadSuccessRef = useRef(onLoadSuccess)
+  onLoadSuccessRef.current = onLoadSuccess
+
+  // Reset to page 1 only when the PDF file changes
+  useEffect(() => {
+    setPageNumber(1)
+  }, [file])
 
   const fitWidth = useCallback(() => {
     if (!containerRef.current) return
@@ -94,13 +101,12 @@ export function PdfViewer({
   const onDocumentLoadSuccess = useCallback(
     ({ numPages }: { numPages: number }) => {
       setNumPages(numPages)
-      setPageNumber(1)
       setLoading(false)
       setError(null)
       fitWidth()
-      onLoadSuccess?.({ numPages })
+      onLoadSuccessRef.current?.({ numPages })
     },
-    [fitWidth, onLoadSuccess]
+    [fitWidth]
   )
 
   const onDocumentLoadError = useCallback((err: Error) => {
@@ -324,6 +330,7 @@ export function PdfViewer({
             <div className="relative shadow-2xl rounded-sm transition-transform duration-150">
               <Document
                 file={file}
+                suspense={false}
                 onLoadSuccess={onDocumentLoadSuccess}
                 onLoadError={onDocumentLoadError}
                 loading={
@@ -337,6 +344,7 @@ export function PdfViewer({
               >
                 <Page
                   pageNumber={pageNumber}
+                  suspense={false}
                   scale={scale}
                   rotate={rotation}
                   renderTextLayer={true}
