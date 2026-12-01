@@ -57,11 +57,23 @@ export function AtsScoreGauge({
   const circumference = 2 * Math.PI * radius
   const strokeDashoffset = circumference - (score / 100) * circumference
 
-  const breakdown: AtsScoreBreakdown = scoreData?.breakdown || {
-    skillsMatch: score >= 80 ? 95 : score >= 60 ? 75 : 55,
-    experienceRelevance: score >= 80 ? 92 : score >= 60 ? 70 : 50,
-    educationMatch: score >= 80 ? 90 : score >= 60 ? 80 : 70,
-    formatCompliance: 100,
+  const rawBreakdown = (scoreData?.breakdown || {}) as Record<string, number | undefined>
+  const breakdown: AtsScoreBreakdown = {
+    skillsMatch:
+      rawBreakdown.skillsMatch ??
+      rawBreakdown.skillsScore ??
+      rawBreakdown.keywordScore ??
+      (score >= 80 ? 95 : score >= 60 ? 75 : 55),
+    experienceRelevance:
+      rawBreakdown.experienceRelevance ??
+      rawBreakdown.experienceScore ??
+      rawBreakdown.sectionScore ??
+      (score >= 80 ? 92 : score >= 60 ? 70 : 50),
+    educationMatch:
+      rawBreakdown.educationMatch ??
+      rawBreakdown.educationScore ??
+      (score >= 80 ? 90 : score >= 60 ? 80 : 70),
+    formatCompliance: rawBreakdown.formatCompliance ?? rawBreakdown.formatScore ?? 100,
   }
 
   const categoryDetails: Record<

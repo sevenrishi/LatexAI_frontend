@@ -20,11 +20,17 @@ export function RequirementCoverageBars({
   scoreData,
   className = '',
 }: RequirementCoverageBarsProps) {
-  const breakdown = scoreData?.breakdown || {
-    skillsMatch: 95,
-    experienceRelevance: 92,
-    educationMatch: 90,
-    formatCompliance: 100,
+  const rawBreakdown = (scoreData?.breakdown || {}) as Record<string, number | undefined>
+  const breakdown = {
+    skillsMatch:
+      rawBreakdown.skillsMatch ?? rawBreakdown.skillsScore ?? rawBreakdown.keywordScore ?? 95,
+    experienceRelevance:
+      rawBreakdown.experienceRelevance ??
+      rawBreakdown.experienceScore ??
+      rawBreakdown.sectionScore ??
+      92,
+    educationMatch: rawBreakdown.educationMatch ?? rawBreakdown.educationScore ?? 90,
+    formatCompliance: rawBreakdown.formatCompliance ?? rawBreakdown.formatScore ?? 100,
   }
 
   const items: CoverageItem[] = [
