@@ -1,9 +1,9 @@
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Check, Plus, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react'
-import { useSkillsMutations } from '@/features/profile/hooks/useProfile'
+import { useProfile, useSkillsMutations } from '@/features/profile/hooks/useProfile'
 import { toast } from 'sonner'
 
 export interface KeywordChipsSectionProps {
@@ -19,12 +19,24 @@ export function KeywordChipsSection({
   className = '',
   onSkillAdded,
 }: KeywordChipsSectionProps) {
+  const { data: profile } = useProfile()
   const { bulkAddSkills } = useSkillsMutations()
   const [addedSkills, setAddedSkills] = useState<Set<string>>(new Set())
   const [addingSkill, setAddingSkill] = useState<string | null>(null)
 
+  const profileSkillNames = useMemo(() => {
+    const names = new Set<string>()
+    for (const s of profile?.skills || []) {
+      if (s?.name) names.add(s.name.trim().toLowerCase())
+    }
+    return names
+  }, [profile?.skills])
+
+  const isSkillInProfile = (keyword: string) =>
+    addedSkills.has(keyword) || profileSkillNames.has(keyword.trim().toLowerCase())
+
   const handleAddSkillToProfile = async (keyword: string) => {
-    if (addedSkills.has(keyword) || addingSkill === keyword) return
+    if (isSkillInProfile(keyword) || addingSkill === keyword) return
 
     setAddingSkill(keyword)
     try {
@@ -107,7 +119,7 @@ export function KeywordChipsSection({
           ) : (
             <div className="flex flex-wrap gap-2" data-testid="missing-keywords-list">
               {keywordsMissing.map((keyword) => {
-                const isAdded = addedSkills.has(keyword)
+                const isAdded = isSkillInProfile(keyword)
                 const isAdding = addingSkill === keyword
 
                 return (

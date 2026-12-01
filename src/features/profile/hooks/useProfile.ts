@@ -291,20 +291,13 @@ export function useSkillsMutations() {
 
   const bulkAddSkills = useMutation({
     mutationFn: async ({ category, names }: { category: string; names: string[] }) => {
-      const currentList = profile?.skills || []
-      const existingNames = new Set(currentList.map((s) => s.name.toLowerCase()))
-
-      const toAdd: SkillItem[] = names
+      const cleaned = names
         .map((n) => n.trim())
-        .filter((n) => n.length > 0 && !existingNames.has(n.toLowerCase()))
-        .map((name) => ({
-          id: `sk_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
-          name,
-          category,
-        }))
+        .filter((n) => n.length > 0)
+        .map((name) => ({ name, category }))
 
-      const nextList = [...currentList, ...toAdd]
-      return profileApi.updateProfile({ skills: nextList })
+      if (cleaned.length === 0) return []
+      return profileApi.bulkAddSkills(cleaned)
     },
     onSuccess: () => {
       toast.success('Skills added successfully')

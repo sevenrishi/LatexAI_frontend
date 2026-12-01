@@ -32,6 +32,37 @@ export const profileHandlers = [
     })
   }),
 
+  http.post('*/api/v1/profile/skills/bulk', async ({ request }) => {
+    const body = (await request.json()) as {
+      skills?: Array<{ name: string; category?: string } | string>
+    }
+    const existing = currentProfile.skills || []
+    const existingNames = new Set(existing.map((s) => s.name.toLowerCase()))
+    const added = (body.skills || [])
+      .map((s) =>
+        typeof s === 'string'
+          ? { name: s.trim(), category: 'Other' }
+          : { name: s.name.trim(), category: s.category || 'Other' }
+      )
+      .filter((s) => Boolean(s.name) && !existingNames.has(s.name.toLowerCase()))
+      .map((s, idx) => ({
+        id: `sk_bulk_${Date.now()}_${idx}`,
+        name: s.name,
+        category: s.category,
+      }))
+
+    currentProfile = {
+      ...currentProfile,
+      skills: [...existing, ...added],
+      updatedAt: new Date().toISOString(),
+    }
+
+    return HttpResponse.json({
+      success: true,
+      data: currentProfile.skills,
+    })
+  }),
+
   http.post('*/api/v1/profile/import-resume', async ({ request }) => {
     let fileName = 'resume.pdf'
     let fileSize = 104200

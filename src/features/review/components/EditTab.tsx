@@ -199,6 +199,8 @@ export function EditTab({
     normalizeTailoredContent(initialContent)
   )
   const [isDirty, setIsDirty] = useState(false)
+  const [needsAutoSave, setNeedsAutoSave] = useState(false)
+  const [autoSaveStatus, setAutoSaveStatus] = useState<'idle' | 'saving' | 'saved'>('idle')
   const [resetDialogOpen, setResetDialogOpen] = useState(false)
 
   // API mutations
@@ -218,6 +220,8 @@ export function EditTab({
 
   const markDirty = () => {
     setIsDirty(true)
+    setNeedsAutoSave(true)
+    setAutoSaveStatus('idle')
     onMarkEdited?.()
   }
 
@@ -325,69 +329,101 @@ export function EditTab({
     markDirty()
   }
 
+  // --- Build PATCH payload preserving original metadata ---
+  const buildPatchPayload = () => {
+    const rawExpList: any[] = Array.isArray((initialContent as any)?.experience)
+      ? (initialContent as any).experience
+      : []
+    const rawProjList: any[] = Array.isArray((initialContent as any)?.projects)
+      ? (initialContent as any).projects
+      : []
+
+    return {
+      summary: content.summary,
+      experience: (content.experience || []).map((r, rIdx) => {
+        const orig = rawExpList.find((e) => e?.id === r.id) || rawExpList[rIdx]
+        const periodParts = r.period ? r.period.split(/\s*(?:–|—|--)\s*/) : []
+        return {
+          id: r.id || `exp_${rIdx}`,
+          company: r.companyName,
+          companyName: r.companyName,
+          title: r.roleTitle,
+          roleTitle: r.roleTitle,
+          location: orig?.location || undefined,
+          period: r.period,
+          startDate: orig?.startDate || periodParts[0]?.trim() || '2022-01',
+          endDate:
+            orig?.endDate !== undefined
+              ? orig.endDate
+              : periodParts[1] && periodParts[1].trim().toLowerCase() !== 'present'
+                ? periodParts[1].trim()
+                : null,
+          current: orig?.current ?? false,
+          bullets: (r.bullets || []).map((bText, bIdx) => ({
+            id: orig?.bullets?.[bIdx]?.id || `b_${r.id || rIdx}_${bIdx}`,
+            sourceBulletId: orig?.bullets?.[bIdx]?.sourceBulletId,
+            text: bText,
+            keywordsMatched: orig?.bullets?.[bIdx]?.keywordsMatched,
+          })),
+        }
+      }),
+      skills: content.skills,
+      projects: (content.projects || []).map((p, pIdx) => {
+        const orig = rawProjList.find((pr) => pr?.id === p.id) || rawProjList[pIdx]
+        return {
+          id: p.id || `proj_${pIdx}`,
+          title: p.title,
+          role: orig?.role || undefined,
+          description: (p.bullets || []).join('. '),
+          technologies: p.technologies,
+          techStack: p.technologies
+            ? p.technologies.split(',').map((t) => t.trim()).filter(Boolean)
+            : [],
+          bullets: p.bullets,
+          ...(orig?.liveUrl ? { liveUrl: orig.liveUrl } : {}),
+          ...(orig?.repoUrl ? { repoUrl: orig.repoUrl } : {}),
+        }
+      }),
+    }
+  }
+
+  // --- Debounced Auto-Save on Manual Edit ---
+  const buildPayloadRef = useRef(buildPatchPayload)
+  buildPayloadRef.current = buildPatchPayload
+  const patchMutateRef = useRef(patchMutation.mutateAsync)
+  patchMutateRef.current = patchMutation.mutateAsync
+
+  useEffect(() => {
+    if (!needsAutoSave || !generationId || isSaving || isResetting) return
+
+    const timer = setTimeout(async () => {
+      setAutoSaveStatus('saving')
+      try {
+        await patchMutateRef.current({
+          id: generationId,
+          content: buildPayloadRef.current() as any,
+        })
+        setNeedsAutoSave(false)
+        setAutoSaveStatus('saved')
+      } catch {
+        setAutoSaveStatus('idle')
+      }
+    }, 800)
+
+    return () => clearTimeout(timer)
+  }, [needsAutoSave, content, generationId, isSaving, isResetting])
+
   // --- Primary Action: Save and Re-render ---
   const handleSaveAndRerender = async () => {
     if (!generationId) return
     try {
       onStartCompiling?.()
-      const rawExpList: any[] = Array.isArray((initialContent as any)?.experience)
-        ? (initialContent as any).experience
-        : []
-      const rawProjList: any[] = Array.isArray((initialContent as any)?.projects)
-        ? (initialContent as any).projects
-        : []
-
-      // Build safe payload compatible with both backend & frontend schemas
-      const payload = {
-        summary: content.summary,
-        experience: (content.experience || []).map((r, rIdx) => {
-          const orig = rawExpList.find((e) => e?.id === r.id) || rawExpList[rIdx]
-          const periodParts = r.period ? r.period.split(/\s*(?:–|—|--)\s*/) : []
-          return {
-            id: r.id || `exp_${rIdx}`,
-            company: r.companyName,
-            companyName: r.companyName,
-            title: r.roleTitle,
-            roleTitle: r.roleTitle,
-            location: orig?.location || undefined,
-            period: r.period,
-            startDate: orig?.startDate || periodParts[0]?.trim() || '2022-01',
-            endDate:
-              orig?.endDate !== undefined
-                ? orig.endDate
-                : periodParts[1] && periodParts[1].trim().toLowerCase() !== 'present'
-                  ? periodParts[1].trim()
-                  : null,
-            current: orig?.current ?? false,
-            bullets: (r.bullets || []).map((bText, bIdx) => ({
-              id: orig?.bullets?.[bIdx]?.id || `b_${r.id || rIdx}_${bIdx}`,
-              sourceBulletId: orig?.bullets?.[bIdx]?.sourceBulletId,
-              text: bText,
-              keywordsMatched: orig?.bullets?.[bIdx]?.keywordsMatched,
-            })),
-          }
-        }),
-        skills: content.skills,
-        projects: (content.projects || []).map((p, pIdx) => {
-          const orig = rawProjList.find((pr) => pr?.id === p.id) || rawProjList[pIdx]
-          return {
-            id: p.id || `proj_${pIdx}`,
-            title: p.title,
-            role: orig?.role || undefined,
-            description: (p.bullets || []).join('. '),
-            technologies: p.technologies,
-            techStack: p.technologies
-              ? p.technologies.split(',').map((t) => t.trim()).filter(Boolean)
-              : [],
-            bullets: p.bullets,
-            ...(orig?.liveUrl ? { liveUrl: orig.liveUrl } : {}),
-            ...(orig?.repoUrl ? { repoUrl: orig.repoUrl } : {}),
-          }
-        }),
-      }
+      const payload = buildPatchPayload()
 
       // 1. Patch content
       await patchMutation.mutateAsync({ id: generationId, content: payload as any })
+      setNeedsAutoSave(false)
+      setAutoSaveStatus('saved')
       // 2. Re-render generation
       await rerenderMutation.mutateAsync(generationId)
       setIsDirty(false)
@@ -455,6 +491,12 @@ export function EditTab({
         <div className="flex items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-card/60 border border-border/60 shadow-xs">
           <div className="flex items-center gap-2 min-w-0">
             <h2 className="text-xs font-semibold text-foreground">Content Editor</h2>
+            {autoSaveStatus === 'saving' && (
+              <span className="text-[10px] text-muted-foreground">Saving...</span>
+            )}
+            {autoSaveStatus === 'saved' && isDirty && (
+              <span className="text-[10px] text-emerald-600 dark:text-emerald-400">Saved</span>
+            )}
             {(isDirty || isOutOfDate) && (
               <Badge variant="warning" className="text-[10px] py-0 h-5 gap-1 font-medium animate-pulse">
                 <AlertTriangle className="h-2.5 w-2.5" />
