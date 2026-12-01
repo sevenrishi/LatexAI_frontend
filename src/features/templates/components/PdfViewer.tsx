@@ -17,6 +17,7 @@ import {
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
+import { ScreenLoader } from '@/components/common/ScreenLoader'
 
 // Set up pdf.js worker
 if (typeof window !== 'undefined' && 'Worker' in window) {
@@ -103,10 +104,9 @@ export function PdfViewer({
       setNumPages(numPages)
       setLoading(false)
       setError(null)
-      fitWidth()
       onLoadSuccessRef.current?.({ numPages })
     },
-    [fitWidth]
+    []
   )
 
   const onDocumentLoadError = useCallback((err: Error) => {
@@ -337,10 +337,13 @@ export function PdfViewer({
                 onLoadError={onDocumentLoadError}
                 loading={
                   numPages === 0 ? (
-                    <div className="flex flex-col items-center justify-center p-16 gap-3">
-                      <RefreshCw className="h-8 w-8 animate-spin text-primary opacity-70" />
-                      <span className="text-xs text-muted-foreground">Rendering document pages...</span>
-                    </div>
+                    <ScreenLoader
+                      fullScreen={false}
+                      className="min-h-0 bg-transparent p-8"
+                      iconSize={26}
+                      spinnerSize={56}
+                      message="Rendering document pages..."
+                    />
                   ) : null
                 }
               >

@@ -2,11 +2,11 @@ import { useState, useCallback, useEffect, useRef } from 'react'
 import {
   RefreshCw,
   AlertTriangle,
-  Loader2,
 } from 'lucide-react'
 import { Card, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { TooltipProvider } from '@/components/ui/tooltip'
+import { ScreenLoader } from '@/components/common/ScreenLoader'
 import { PdfViewer } from '@/features/templates/components/PdfViewer'
 import { toast } from 'sonner'
 
@@ -165,12 +165,16 @@ export function ReviewPdfPanel({
           {/* Dedicated PDF Section Compiling Overlay */}
           {isOverlayActive && (
             <div
-              className="absolute inset-0 z-30 flex items-center justify-center bg-background/50 backdrop-blur-xs transition-all animate-in fade-in duration-200"
+              className="absolute inset-0 z-30 flex items-center justify-center bg-background/60 backdrop-blur-xs transition-all animate-in fade-in duration-200"
               data-testid="pdf-compiling-overlay"
             >
-              <div className="h-12 w-12 rounded-full bg-background/90 border border-border/80 shadow-lg flex items-center justify-center text-primary">
-                <Loader2 className="h-6 w-6 animate-spin text-primary" />
-              </div>
+              <ScreenLoader
+                fullScreen={false}
+                className="min-h-0 h-full bg-transparent"
+                iconSize={26}
+                spinnerSize={56}
+                message={isRerendering ? 'Compiling LaTeX...' : 'Loading PDF...'}
+              />
             </div>
           )}
 
