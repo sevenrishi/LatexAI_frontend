@@ -254,7 +254,6 @@ export function useEducationMutations() {
 // Skills mutations
 export function useSkillsMutations() {
   const queryClient = useQueryClient()
-  const { data: profile } = useProfile()
 
   const saveSkills = useMutation({
     mutationFn: async (skills: SkillItem[]) => {
