@@ -1,6 +1,6 @@
 import type { ProfileCompleteness } from '@/types/profile'
 import { Badge } from '@/components/ui/badge'
-import { CheckCircle2, AlertCircle, Sparkles } from 'lucide-react'
+import { CheckCircle2, AlertCircle, Award } from 'lucide-react'
 
 interface CompletenessRingProps {
   completeness: ProfileCompleteness
@@ -83,7 +83,7 @@ export function CompletenessRing({ completeness, onSelectSection }: Completeness
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
             <h3 className="text-lg font-semibold tracking-tight">Knowledge Base Completeness</h3>
             <Badge variant="outline" className={`font-medium ${tierConfig.badgeClass}`}>
-              <Sparkles className="mr-1 h-3 w-3" />
+              <Award className="mr-1 h-3 w-3" />
               {tierConfig.label}
             </Badge>
           </div>

@@ -1,5 +1,5 @@
 import React from 'react'
-import { CheckCircle2, Loader2, AlertCircle, FileSearch, Sparkles, FileCode2, Binary, CheckCheck } from 'lucide-react'
+import { CheckCircle2, Loader2, AlertCircle, FileSearch, Wand2, FileCode2, Binary, CheckCheck } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import type { GenerationStatus } from '@/types/generation'
 
@@ -38,7 +38,7 @@ export const PIPELINE_STEPS: PipelineStep[] = [
       'Rewriting bullets with strong action verbs & quantifiable metrics',
       'Running automated fact-checking guardrails (zero fabricated claims)',
     ],
-    icon: Sparkles,
+    icon: Wand2,
   },
   {
     id: 'rendering',

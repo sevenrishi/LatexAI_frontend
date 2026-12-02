@@ -7,7 +7,7 @@ import { env } from '@/lib/env'
 import { useAuthStore } from '@/store/authStore'
 import { authApi } from '@/features/auth/api/authApi'
 import { toast } from 'sonner'
-import { Mail, RefreshCw, CheckCircle2, ArrowRight, Loader2, Sparkles } from 'lucide-react'
+import { Mail, RefreshCw, CheckCircle2, ArrowRight, Loader2, FastForward } from 'lucide-react'
 
 export function VerifyEmailPage() {
   const navigate = useNavigate()
@@ -199,7 +199,7 @@ export function VerifyEmailPage() {
               onClick={handleDevBypass}
               className="text-[11px] text-muted-foreground hover:text-primary gap-1"
             >
-              <Sparkles className="h-3 w-3" />
+              <FastForward className="h-3 w-3" />
               Dev: Skip Verification &amp; Enter Onboarding
             </Button>
           </div>

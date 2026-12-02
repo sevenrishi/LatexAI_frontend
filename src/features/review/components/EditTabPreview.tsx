@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Edit3, Sparkles } from 'lucide-react'
+import { Edit3, SlidersHorizontal } from 'lucide-react'
 
 export interface EditTabPreviewProps {
   onMarkEdited?: () => void
@@ -36,7 +36,7 @@ export function EditTabPreview({
         <CardContent className="space-y-4">
           <div className="p-4 rounded-lg bg-muted/20 border border-border/60 text-xs space-y-3">
             <div className="flex items-center gap-1.5 font-semibold text-foreground">
-              <Sparkles className="h-4 w-4 text-primary" />
+              <SlidersHorizontal className="h-4 w-4 text-primary" />
               <span>Direct LaTeX &amp; Section Fine-Tuning (Phase J)</span>
             </div>
             <p className="text-muted-foreground leading-relaxed text-[11px]">

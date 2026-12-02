@@ -13,18 +13,7 @@ import { CertificationsSection } from '@/features/profile/components/Certificati
 import { ProjectsSection } from '@/features/profile/components/ProjectsSection'
 import { ResumeImportModal } from '@/features/profile/components/ResumeImportModal'
 import { useUnsavedChangesGuard } from '@/hooks/useUnsavedChangesGuard'
-import {
-  Upload,
-  User,
-  FileText,
-  Briefcase,
-  GraduationCap,
-  Sparkles,
-  Award,
-  FolderGit2,
-  Layers,
-  Loader2,
-} from 'lucide-react'
+import { Upload, User, FileText, Briefcase, GraduationCap, Award, FolderGit2, Layers, Loader2, Code2 } from 'lucide-react'
 
 export function ProfilePage() {
   const { data: profile, isLoading, error } = useProfile()
@@ -126,7 +115,7 @@ export function ProfilePage() {
               Experience ({profile.experience?.length || 0})
             </TabsTrigger>
             <TabsTrigger value="skills" className="gap-1.5 text-xs">
-              <Sparkles className="h-3.5 w-3.5" />
+              <Code2 className="h-3.5 w-3.5" />
               Skills ({profile.skills?.length || 0})
             </TabsTrigger>
             <TabsTrigger value="education" className="gap-1.5 text-xs">

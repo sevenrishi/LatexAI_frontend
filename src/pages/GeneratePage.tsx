@@ -3,7 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { Sparkles, Globe, FileText, ArrowRight, Loader2 } from 'lucide-react'
+import { Wand2, Globe, FileText, ArrowRight, Loader2 } from 'lucide-react'
 import { toast } from 'sonner'
 import {
   useGenerationUsage,
@@ -326,7 +326,7 @@ export function GeneratePage() {
                 </>
               ) : (
                 <>
-                  <Sparkles className="h-4 w-4" />
+                  <Wand2 className="h-4 w-4" />
                   Analyze &amp; Tailor LaTeX Resume
                   <ArrowRight className="h-4 w-4" />
                 </>

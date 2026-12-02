@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Input } from '@/components/ui/input'
 import { BulkSkillsDialog } from './BulkSkillsDialog'
-import { Plus, X, ClipboardList, Sparkles, Layers } from 'lucide-react'
+import { Plus, X, ClipboardList, Layers, Database } from 'lucide-react'
 import type { FullProfile, SkillItem } from '@/types/profile'
 import { useSkillsMutations } from '../hooks/useProfile'
 
@@ -185,7 +185,7 @@ export function SkillsSection({ profile }: SkillsSectionProps) {
 
         {/* Global Summary Note */}
         <div className="flex items-center gap-2 rounded-lg border border-border/70 bg-muted/20 px-3.5 py-2.5 text-xs text-muted-foreground">
-          <Sparkles className="h-4 w-4 text-primary shrink-0" />
+          <Database className="h-4 w-4 text-primary shrink-0" />
           <span>
             Total keywords in Knowledge Base: <strong>{allSkills.length}</strong>. The resume compiler selects the top matching subset tailored to each specific job application.
           </span>

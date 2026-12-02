@@ -9,7 +9,7 @@ import { env } from '@/lib/env'
 import { useAuthStore } from '@/store/authStore'
 import { authApi } from '@/features/auth/api/authApi'
 import { toast } from 'sonner'
-import { Eye, EyeOff, Loader2, Sparkles, AlertCircle } from 'lucide-react'
+import { Eye, EyeOff, Loader2, AlertCircle, Terminal, KeyRound } from 'lucide-react'
 
 export function LoginPage() {
   const navigate = useNavigate()
@@ -172,7 +172,7 @@ export function LoginPage() {
         {Boolean(env.VITE_ENABLE_DEMO_LOGIN) && (
           <div className="rounded-lg border border-primary/30 bg-primary/5 p-3 text-center space-y-2">
             <div className="flex items-center justify-center gap-1.5 text-xs font-semibold text-primary">
-              <Sparkles className="h-3.5 w-3.5" />
+              <Terminal className="h-3.5 w-3.5" />
               <span>Development Mode Enabled</span>
             </div>
             <Button
@@ -186,7 +186,7 @@ export function LoginPage() {
               {isDemoLoading ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
               ) : (
-                <Sparkles className="h-3.5 w-3.5" />
+                <KeyRound className="h-3.5 w-3.5" />
               )}
               One-Click Demo Login (Alex Rivera)
             </Button>

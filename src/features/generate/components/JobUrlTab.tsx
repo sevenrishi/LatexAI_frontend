@@ -3,19 +3,7 @@ import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { FormField } from '@/components/common/FormField'
-import {
-  Globe,
-  Loader2,
-  CheckCircle2,
-  Sparkles,
-  ArrowRight,
-  RotateCcw,
-  Building,
-  Briefcase,
-  MapPin,
-  ChevronDown,
-  ChevronUp,
-} from 'lucide-react'
+import { Globe, Loader2, CheckCircle2, ArrowRight, RotateCcw, Building, Briefcase, MapPin, ChevronDown, ChevronUp, Search } from 'lucide-react'
 import type { JobFetchResponse } from '@/types/generation'
 
 interface JobUrlTabProps {
@@ -76,7 +64,7 @@ export function JobUrlTab({
                 </>
               ) : (
                 <>
-                  <Sparkles className="h-4 w-4" />
+                  <Search className="h-4 w-4" />
                   Extract JD
                 </>
               )}

@@ -1,16 +1,5 @@
 import { useState } from 'react'
-import {
-  Sparkles,
-  CheckCircle2,
-  ShieldCheck,
-  ChevronDown,
-  ChevronRight,
-  TrendingUp,
-  FileCheck,
-  Tag,
-  Wand2,
-  Loader2,
-} from 'lucide-react'
+import { CheckCircle2, ShieldCheck, ChevronDown, ChevronRight, TrendingUp, FileCheck, Tag, Wand2, Loader2, Zap, Compass } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -265,7 +254,7 @@ export function ChangesTab({
       case 'verb_strengthened':
         return (
           <Badge variant="outline" className="text-[10px] py-0 h-4 bg-primary/10 text-primary border-primary/20 gap-1 font-medium">
-            <Sparkles className="h-2.5 w-2.5" /> Action Verb
+            <Zap className="h-2.5 w-2.5" /> Action Verb
           </Badge>
         )
       default:
@@ -284,7 +273,7 @@ export function ChangesTab({
         <CardHeader className="p-3 pb-2 space-y-1">
           <div className="flex items-center justify-between gap-2">
             <CardTitle className="text-xs font-semibold flex items-center gap-1.5 text-foreground">
-              <Sparkles className="h-3.5 w-3.5 text-primary animate-pulse" />
+              <Wand2 className="h-3.5 w-3.5 text-primary animate-pulse" />
               <span>Modify Resume with AI Prompt</span>
             </CardTitle>
             <Badge variant="outline" className="text-[10px] py-0 h-4 bg-primary/10 text-primary border-primary/20">
@@ -384,7 +373,7 @@ export function ChangesTab({
       <Card className="border-border/60 shadow-xs" data-testid="tailoring-strategy-card">
         <CardHeader className="p-3 pb-1.5">
           <CardTitle className="text-xs font-semibold flex items-center gap-1.5 text-foreground">
-            <Sparkles className="h-3.5 w-3.5 text-primary" />
+            <Compass className="h-3.5 w-3.5 text-primary" />
             <span>Tailoring Strategy</span>
           </CardTitle>
         </CardHeader>

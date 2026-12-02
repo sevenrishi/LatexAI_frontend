@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Lightbulb, ChevronLeft, ChevronRight, ShieldCheck, Sparkles, FileText, CheckCircle } from 'lucide-react'
+import { Lightbulb, ChevronLeft, ChevronRight, ShieldCheck, FileText, CheckCircle, Target } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
 export interface TipItem {
@@ -37,7 +37,7 @@ export const ROTATING_TIPS: TipItem[] = [
     title: 'Quantified Impact Formula',
     text: 'Use the XYZ formula: "Accomplished [X], as measured by [Y], by doing [Z]". Resumes with quantified business outcomes receive up to 40% more interview callbacks.',
     tag: 'Best Practice',
-    icon: Sparkles,
+    icon: Target,
   },
   {
     id: 5,

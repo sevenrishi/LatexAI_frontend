@@ -9,21 +9,7 @@ import { useAuthStore } from '@/store/authStore'
 import { authApi } from '@/features/auth/api/authApi'
 import { profileApi } from '@/features/profile/api/profileApi'
 import { toast } from 'sonner'
-import {
-  Sparkles,
-  ArrowRight,
-  ArrowLeft,
-  CheckCircle2,
-  Upload,
-  FileText,
-  Briefcase,
-  Layers,
-  Sliders,
-  Check,
-  Loader2,
-  Zap,
-  PlusCircle,
-} from 'lucide-react'
+import { ArrowRight, ArrowLeft, CheckCircle2, Upload, FileText, Briefcase, Layers, Sliders, Check, Loader2, Zap, PlusCircle, Rocket } from 'lucide-react'
 
 export function OnboardingPage() {
   const navigate = useNavigate()
@@ -794,7 +780,7 @@ export function OnboardingPage() {
               {isSubmitting ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
-                <Sparkles className="h-4 w-4" />
+                <Rocket className="h-4 w-4" />
               )}
               Complete Setup &amp; Launch Dashboard
             </Button>

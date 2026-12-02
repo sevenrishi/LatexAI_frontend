@@ -3,7 +3,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { Button } from '@/components/ui/button'
 import { FormField } from '@/components/common/FormField'
 import { CharCounter } from '@/components/common/CharCounter'
-import { Clipboard, Sparkles, Building, Briefcase, AlertCircle, FileText } from 'lucide-react'
+import { Clipboard, Building, Briefcase, AlertCircle, FileText } from 'lucide-react'
 
 interface JobPasteTabProps {
   jobTitle: string
@@ -91,7 +91,7 @@ export function JobPasteTab({
                 onClick={onInsertSample}
                 className="h-7 text-xs gap-1.5 text-primary hover:text-primary"
               >
-                <Sparkles className="h-3 w-3" />
+                <FileText className="h-3 w-3" />
                 Insert Sample JD
               </Button>
             )}

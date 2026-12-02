@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CheckCircle2, AlertTriangle, XCircle, Sparkles } from 'lucide-react'
+import { CheckCircle2, AlertTriangle, XCircle, BarChart3 } from 'lucide-react'
 import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import type { AtsScoreData, AtsScoreBreakdown } from '@/types/generation'
@@ -219,7 +219,7 @@ export function AtsScoreGauge({
               <div className="p-2.5 rounded-lg bg-primary/5 border border-primary/20 text-xs space-y-1 animate-in fade-in duration-150">
                 <div className="flex items-center justify-between font-semibold text-foreground">
                   <span className="flex items-center gap-1.5">
-                    <Sparkles className="h-3.5 w-3.5 text-primary" />
+                    <BarChart3 className="h-3.5 w-3.5 text-primary" />
                     {activeCategoryInfo.label} Breakdown
                   </span>
                   <span className="font-mono text-primary font-bold">

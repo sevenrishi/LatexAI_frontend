@@ -30,7 +30,7 @@ import {
   useSortable,
 } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
-import { GripVertical, Plus, Trash2, Sparkles, Building2, MapPin } from 'lucide-react'
+import { GripVertical, Plus, Trash2, Building2, MapPin, Lightbulb } from 'lucide-react'
 import type { ExperienceItem, ExperienceBullet } from '@/types/profile'
 
 interface ExperienceDrawerProps {
@@ -359,7 +359,7 @@ export function ExperienceDrawer({
             </div>
 
             <div className="rounded-lg border border-primary/20 bg-primary/5 p-3 text-xs text-muted-foreground flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-primary shrink-0" />
+              <Lightbulb className="h-4 w-4 text-primary shrink-0" />
               <span>
                 Tip: Quantified statements (e.g. &ldquo;Scaled throughput by 300%&rdquo;) score highest in ATS evaluations.
               </span>

@@ -3,7 +3,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/com
 import { Textarea } from '@/components/ui/textarea'
 import { Button } from '@/components/ui/button'
 import { CharCounter } from '@/components/common/CharCounter'
-import { Lightbulb, Save, Check, Sparkles } from 'lucide-react'
+import { Lightbulb, Save, Check, SlidersHorizontal } from 'lucide-react'
 import type { FullProfile } from '@/types/profile'
 import { useUpdateProfile } from '../hooks/useProfile'
 
@@ -92,7 +92,7 @@ export function SummarySection({ profile, onDirtyChange }: SummarySectionProps) 
           {/* Action Row */}
           <div className="flex items-center justify-between pt-2 border-t border-border">
             <div className="flex items-center gap-2 text-xs text-muted-foreground">
-              <Sparkles className="h-3.5 w-3.5 text-primary" />
+              <SlidersHorizontal className="h-3.5 w-3.5 text-primary" />
               Used as base context during job-specific resume tailoring
             </div>
             <Button

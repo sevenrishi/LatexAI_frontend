@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useParams, useNavigate, Link } from 'react-router-dom'
-import { ArrowLeft, Sparkles, CheckCircle2, ArrowRight, ShieldCheck, XCircle } from 'lucide-react'
+import { ArrowLeft, CheckCircle2, ArrowRight, ShieldCheck, XCircle, Activity } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -157,7 +157,7 @@ export function GenerationProgressPage() {
         <CardContent className="p-4 space-y-2">
           <div className="flex items-center justify-between text-xs">
             <span className="font-semibold text-foreground flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-primary animate-pulse" />
+              <Activity className="h-4 w-4 text-primary animate-pulse" />
               <span>{stage}</span>
             </span>
             <span className="font-mono font-bold text-primary">

@@ -1,25 +1,6 @@
 import { useState, useMemo, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import {
-  Search,
-  BookOpen,
-  Sparkles,
-  FileCode2,
-  AlertTriangle,
-  ChevronDown,
-  ChevronUp,
-  ShieldCheck,
-  Mail,
-  Zap,
-  Terminal,
-  FileText,
-  LayoutDashboard,
-  Copy,
-  Check,
-  X,
-  ArrowRight,
-  RotateCcw,
-} from 'lucide-react'
+import { Search, BookOpen, FileCode2, AlertTriangle, ChevronDown, ChevronUp, ShieldCheck, Mail, Zap, Terminal, FileText, LayoutDashboard, Copy, Check, X, ArrowRight, RotateCcw, Cpu } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
@@ -121,7 +102,7 @@ const FAQS: FAQItem[] = [
 const CATEGORIES = [
   { id: 'all', label: 'All Topics', icon: BookOpen },
   { id: 'getting-started', label: 'Getting Started', icon: Zap },
-  { id: 'ai', label: 'AI & Zero Hallucination', icon: Sparkles },
+  { id: 'ai', label: 'AI & Zero Hallucination', icon: Cpu },
   { id: 'latex', label: 'LaTeX & Templates', icon: FileCode2 },
   { id: 'troubleshooting', label: 'Troubleshooting & Errors', icon: AlertTriangle },
   { id: 'ats', label: 'ATS Optimization', icon: ShieldCheck },
@@ -367,7 +348,7 @@ export function HelpPage() {
             <Card className="border-border/60 bg-card hover:border-primary/40 transition-colors shadow-xs flex flex-col justify-between">
               <CardHeader className="space-y-1.5 pb-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary mb-1">
-                  <Sparkles className="h-5 w-5" />
+                  <BookOpen className="h-5 w-5" />
                 </div>
                 <CardTitle className="text-base font-bold">1. Profile Knowledge Base</CardTitle>
                 <CardDescription className="text-xs">

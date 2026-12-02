@@ -1,6 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-import { Sparkles, CheckCircle2 } from 'lucide-react'
+import { CheckCircle2, GitCompare } from 'lucide-react'
 
 export interface ChangesTabPreviewProps {
   className?: string
@@ -14,7 +14,7 @@ export function ChangesTabPreview({ className = '' }: ChangesTabPreviewProps) {
         <CardHeader className="pb-3">
           <div className="flex items-center justify-between">
             <CardTitle className="text-base font-bold flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-primary" />
+              <GitCompare className="h-4 w-4 text-primary" />
               <span>AI Tailoring Summary &amp; Diff</span>
             </CardTitle>
             <Badge variant="outline" className="text-xs bg-primary/10 text-primary border-primary/20">

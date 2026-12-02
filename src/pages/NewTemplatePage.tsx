@@ -1,16 +1,6 @@
 import { useState, useId } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import {
-  FileCode,
-  Upload,
-  CopyPlus,
-  Sparkles,
-  ArrowLeft,
-  CheckCircle2,
-  AlertTriangle,
-  FileCheck,
-  Shield,
-} from 'lucide-react'
+import { FileCode, Upload, CopyPlus, ArrowLeft, CheckCircle2, AlertTriangle, FileCheck, Shield, Info } from 'lucide-react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -368,7 +358,7 @@ export function NewTemplatePage() {
                       {issue.type === 'error' ? (
                         <AlertTriangle className="h-3 w-3 text-destructive shrink-0" />
                       ) : (
-                        <Sparkles className="h-3 w-3 text-amber-500 shrink-0" />
+                        <Info className="h-3 w-3 text-amber-500 shrink-0" />
                       )}
                       <span className="text-muted-foreground font-mono">
                         {issue.line ? `Line ${issue.line}:` : 'Rule:'}

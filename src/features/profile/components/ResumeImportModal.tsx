@@ -14,15 +14,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Label } from '@/components/ui/label'
 import { toast } from 'sonner'
-import {
-  UploadCloud,
-  AlertTriangle,
-  CheckCircle2,
-  Sparkles,
-  RefreshCw,
-  ChevronDown,
-  ChevronUp,
-} from 'lucide-react'
+import { UploadCloud, AlertTriangle, CheckCircle2, RefreshCw, ChevronDown, ChevronUp, FileText } from 'lucide-react'
 import type { FullProfile, ResumeImportDraft, ResumeImportParsedData } from '@/types/profile'
 import { profileApi } from '../api/profileApi'
 import { useResumeImport } from '../hooks/useProfile'
@@ -263,7 +255,7 @@ export function ResumeImportModal({
                 }}
                 className="gap-1.5 text-xs h-7"
               >
-                <Sparkles className="h-3 w-3 text-primary" />
+                <FileText className="h-3 w-3 text-primary" />
                 Load Sample Resume
               </Button>
             </div>

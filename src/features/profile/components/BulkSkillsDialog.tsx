@@ -18,7 +18,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Badge } from '@/components/ui/badge'
-import { ClipboardList, Sparkles } from 'lucide-react'
+import { ClipboardList, Layers } from 'lucide-react'
 
 interface BulkSkillsDialogProps {
   open: boolean
@@ -112,7 +112,7 @@ export function BulkSkillsDialog({
                   Detected ({parsedItems.length} skills):
                 </span>
                 <span className="flex items-center gap-1 text-primary">
-                  <Sparkles className="h-3 w-3" /> Ready to import
+                  <Layers className="h-3 w-3" /> Ready to import
                 </span>
               </div>
               <div className="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto pt-1">

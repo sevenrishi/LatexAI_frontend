@@ -1,5 +1,5 @@
 import { Badge } from '@/components/ui/badge'
-import { Sparkles, Zap, AlertTriangle } from 'lucide-react'
+import { Zap, AlertTriangle, Gauge } from 'lucide-react'
 import type { GenerationUsage } from '@/types/generation'
 
 interface UsageCountersProps {
@@ -24,7 +24,7 @@ export function UsageCounters({ usage, isLoading }: UsageCountersProps) {
   return (
     <div className="flex flex-wrap items-center gap-2 text-xs">
       <div className="flex items-center gap-1.5 rounded-full border border-border/80 bg-card/80 px-3 py-1 shadow-xs">
-        <Sparkles className="h-3.5 w-3.5 text-primary" />
+        <Gauge className="h-3.5 w-3.5 text-primary" />
         <span className="font-semibold text-foreground">
           {remainingToday} of {dailyLimit}
         </span>

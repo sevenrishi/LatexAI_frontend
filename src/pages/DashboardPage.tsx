@@ -9,19 +9,7 @@ import { dashboardApi } from '@/features/dashboard/api/dashboardApi'
 import { profileApi } from '@/features/profile/api/profileApi'
 import { generateApi } from '@/features/generate/api/generateApi'
 import { toast } from 'sonner'
-import {
-  Sparkles,
-  FileText,
-  ArrowRight,
-  UserCheck,
-  CheckCircle2,
-  Download,
-  Layers,
-  Clock,
-  Briefcase,
-  ShieldCheck,
-  FileCode,
-} from 'lucide-react'
+import { Wand2, FileText, ArrowRight, UserCheck, CheckCircle2, Download, Layers, Clock, Briefcase, ShieldCheck, FileCode, FilePlus2 } from 'lucide-react'
 
 const TEMPLATE_INFO: Record<string, { name: string; layout: string; engine: string }> = {
   tpl_default_swe: { name: 'SWE Modern', layout: 'Single Column', engine: 'pdflatex 3.14' },
@@ -141,7 +129,7 @@ export function DashboardPage() {
 
         <Button size="lg" asChild className="gap-2 shadow-lg shadow-primary/20 font-bold shrink-0 h-11 px-5">
           <Link to="/generate">
-            <Sparkles className="h-4 w-4" />
+            <Wand2 className="h-4 w-4" />
             Tailor New Resume
           </Link>
         </Button>
@@ -274,7 +262,7 @@ export function DashboardPage() {
         >
           <div className="flex items-center justify-between mb-2">
             <div className="h-8 w-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center group-hover:scale-105 transition-transform">
-              <Sparkles className="h-4 w-4" />
+              <FilePlus2 className="h-4 w-4" />
             </div>
             <ArrowRight className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary transition-colors" />
           </div>
@@ -418,7 +406,7 @@ export function DashboardPage() {
                 </p>
                 <Button asChild size="sm" className="gap-2 font-semibold">
                   <Link to="/generate">
-                    <Sparkles className="h-4 w-4" />
+                    <Wand2 className="h-4 w-4" />
                     Tailor Your First Resume
                   </Link>
                 </Button>

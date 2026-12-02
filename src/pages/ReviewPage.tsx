@@ -1,16 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import {
-  ArrowLeft,
-  Download,
-  FileCode,
-  Sparkles,
-  RefreshCw,
-  RotateCcw,
-  AlertCircle,
-  Layers,
-  Edit3,
-} from 'lucide-react'
+import { ArrowLeft, Download, FileCode, RefreshCw, RotateCcw, AlertCircle, Sparkles, Edit3, CheckCircle2 } from 'lucide-react'
 import { Card, CardTitle, CardDescription } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -326,7 +316,9 @@ export function ReviewPage() {
                     className="text-xs gap-1.5 font-medium data-[state=active]:font-semibold"
                     data-testid="tab-trigger-ats"
                   >
-                    <Sparkles className="h-3.5 w-3.5 text-primary" />
+                    <CheckCircle2
+                      className={`h-3.5 w-3.5 ${activeTab === 'ats' ? 'text-primary' : 'text-muted-foreground'}`}
+                    />
                     <span>ATS Score</span>
                   </TabsTrigger>
                   <TabsTrigger
@@ -334,7 +326,9 @@ export function ReviewPage() {
                     className="text-xs gap-1.5 font-medium data-[state=active]:font-semibold"
                     data-testid="tab-trigger-changes"
                   >
-                    <Layers className="h-3.5 w-3.5 text-muted-foreground" />
+                    <Sparkles
+                      className={`h-3.5 w-3.5 ${activeTab === 'changes' ? 'text-primary' : 'text-muted-foreground'}`}
+                    />
                     <span>AI Changes</span>
                   </TabsTrigger>
                   <TabsTrigger
@@ -342,7 +336,9 @@ export function ReviewPage() {
                     className="text-xs gap-1.5 font-medium data-[state=active]:font-semibold"
                     data-testid="tab-trigger-edit"
                   >
-                    <Edit3 className="h-3.5 w-3.5 text-muted-foreground" />
+                    <Edit3
+                      className={`h-3.5 w-3.5 ${activeTab === 'edit' ? 'text-primary' : 'text-muted-foreground'}`}
+                    />
                     <span>Manual Edit</span>
                   </TabsTrigger>
                 </TabsList>

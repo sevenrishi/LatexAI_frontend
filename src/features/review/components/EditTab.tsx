@@ -1,17 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import {
-  Save,
-  RotateCcw,
-  Plus,
-  Trash2,
-  Sparkles,
-  AlertTriangle,
-  Briefcase,
-  Code2,
-  FolderGit2,
-  FileText,
-  Loader2,
-} from 'lucide-react'
+import { Save, RotateCcw, Plus, Trash2, AlertTriangle, Briefcase, Code2, FolderGit2, FileText, Loader2 } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -775,7 +763,7 @@ export function EditTab({
             {isSaving ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
             ) : (
-              <Sparkles className="h-3.5 w-3.5" />
+              <Save className="h-3.5 w-3.5" />
             )}
             <span>Save and Re-render</span>
           </Button>
