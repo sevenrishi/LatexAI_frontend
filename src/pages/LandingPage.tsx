@@ -229,36 +229,38 @@ export function LandingPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             <div>
-              <div className="flex items-center justify-center gap-1 text-3xl sm:text-4xl font-extrabold text-foreground">
+              <div className="flex items-center justify-center gap-1.5 text-3xl sm:text-4xl font-extrabold text-foreground leading-none">
                 <span>99.4</span>
-                <Percent className="h-6 w-6 text-primary" />
+                <Percent className="h-7 w-7 sm:h-9 sm:w-9 text-primary" strokeWidth={2.75} />
               </div>
-              <p className="mt-1 text-xs text-muted-foreground uppercase tracking-wider font-semibold">
+              <p className="mt-2 text-xs text-muted-foreground uppercase tracking-wider font-semibold">
                 ATS Parser Pass Rate
               </p>
             </div>
             <div>
-              <div className="flex items-center justify-center gap-1 text-3xl sm:text-4xl font-extrabold text-foreground">
+              <div className="flex items-center justify-center gap-1.5 text-3xl sm:text-4xl font-extrabold text-foreground leading-none">
                 <span>&lt; 3.0</span>
-                <Clock className="h-6 w-6 text-primary" />
+                <Clock className="h-7 w-7 sm:h-9 sm:w-9 text-primary" strokeWidth={2.75} />
               </div>
-              <p className="mt-1 text-xs text-muted-foreground uppercase tracking-wider font-semibold">
+              <p className="mt-2 text-xs text-muted-foreground uppercase tracking-wider font-semibold">
                 pdflatex Compile Speed
               </p>
             </div>
             <div>
-              <div className="flex items-center justify-center text-3xl sm:text-4xl font-extrabold text-foreground">
-                100%
+              <div className="flex items-center justify-center gap-1.5 text-3xl sm:text-4xl font-extrabold text-foreground leading-none">
+                <span>100</span>
+                <Percent className="h-7 w-7 sm:h-9 sm:w-9 text-primary" strokeWidth={2.75} />
               </div>
-              <p className="mt-1 text-xs text-muted-foreground uppercase tracking-wider font-semibold">
+              <p className="mt-2 text-xs text-muted-foreground uppercase tracking-wider font-semibold">
                 Verified Grounded Facts
               </p>
             </div>
             <div>
-              <div className="flex items-center justify-center text-3xl sm:text-4xl font-extrabold text-foreground">
-                0%
+              <div className="flex items-center justify-center gap-1.5 text-3xl sm:text-4xl font-extrabold text-foreground leading-none">
+                <span>0</span>
+                <Percent className="h-7 w-7 sm:h-9 sm:w-9 text-primary" strokeWidth={2.75} />
               </div>
-              <p className="mt-1 text-xs text-muted-foreground uppercase tracking-wider font-semibold">
+              <p className="mt-2 text-xs text-muted-foreground uppercase tracking-wider font-semibold">
                 AI Hallucinations
               </p>
             </div>
