@@ -217,7 +217,7 @@ export function TemplateEditorPage() {
                   variant="outline"
                   className="text-[10px] bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/30"
                 >
-                  Custom
+                  My Custom
                 </Badge>
               )}
               {template.isActive && (

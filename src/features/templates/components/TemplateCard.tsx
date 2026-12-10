@@ -20,6 +20,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { Template } from '@/types/template'
+import { TemplateThumbnailPreview } from './TemplateThumbnailPreview'
 
 export interface TemplateCardProps {
   template: Template
@@ -54,11 +55,10 @@ export function TemplateCard({
 
   return (
     <Card
-      className={`group relative flex flex-col justify-between transition-all duration-200 hover:shadow-md cursor-pointer ${
-        template.isActive
+      className={`group relative flex flex-col justify-between transition-all duration-200 hover:shadow-md cursor-pointer ${template.isActive
           ? 'border-primary ring-2 ring-primary/20 shadow-sm bg-primary/[0.02]'
           : 'hover:border-border/80'
-      }`}
+        }`}
       onClick={() => onSelect(template)}
     >
       <CardHeader className="pb-3">
@@ -81,7 +81,7 @@ export function TemplateCard({
                 variant="outline"
                 className="text-[10px] bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/30 gap-1"
               >
-                <User className="h-3 w-3" /> Custom
+                <User className="h-3 w-3" /> My Custom
               </Badge>
             )}
           </div>
@@ -157,28 +157,9 @@ export function TemplateCard({
 
       <CardContent className="space-y-4 pt-0">
         {/* LaTeX Thumbnail Canvas Effect */}
-        <div className="relative aspect-[8.5/11] rounded-md bg-muted/40 border border-border/80 flex flex-col justify-between p-3 overflow-hidden select-none group-hover:border-primary/40 transition-colors">
-          <div className="space-y-1.5 opacity-60">
-            <div className="h-2 w-24 bg-foreground/20 rounded-full" />
-            <div className="h-1.5 w-32 bg-foreground/10 rounded-full" />
-            <div className="w-full border-b border-border/60 my-2" />
-            <div className="space-y-1">
-              <div className="h-1.5 w-full bg-foreground/10 rounded-full" />
-              <div className="h-1.5 w-5/6 bg-foreground/10 rounded-full" />
-              <div className="h-1.5 w-4/6 bg-foreground/10 rounded-full" />
-            </div>
-            <div className="w-full border-b border-border/60 my-2" />
-            <div className="space-y-1">
-              <div className="h-1.5 w-full bg-foreground/10 rounded-full" />
-              <div className="h-1.5 w-3/4 bg-foreground/10 rounded-full" />
-            </div>
-          </div>
-
-          <div className="flex items-center justify-between z-10 text-[10px] font-mono text-muted-foreground bg-background/80 backdrop-blur-sm px-2 py-1 rounded border border-border/50">
-            <span className="flex items-center gap-1">
-              <FileCode className="h-3 w-3 text-primary" /> pdflatex
-            </span>
-            <span>{template.placeholders?.length || 4} placeholders</span>
+        <div className="rounded-md bg-muted/40 border border-border/80 p-2 select-none group-hover:border-primary/40 transition-colors">
+          <div className="aspect-[8.5/11] w-full overflow-hidden rounded-sm">
+            <TemplateThumbnailPreview template={template} />
           </div>
         </div>
 

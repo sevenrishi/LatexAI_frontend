@@ -8,25 +8,67 @@ import {
   UpdateTemplateInput,
 } from '@/types/template'
 
-export const templateApi = {
-  getTemplates: () => api.get<Template[]>('/api/v1/templates'),
+type BackendTemplate = Template & {
+  isSystem?: boolean
+  latexCode?: string
+}
 
-  getTemplate: (id: string) => api.get<Template>(`/api/v1/templates/${id}`),
+function normalizeTemplate(raw: BackendTemplate): Template {
+  return {
+    ...raw,
+    description: raw.description ?? '',
+    isDefault: typeof raw.isDefault === 'boolean' ? raw.isDefault : Boolean(raw.isSystem),
+    latexSource: raw.latexSource ?? raw.latexCode ?? '',
+    placeholders: raw.placeholders ?? [],
+  }
+}
+
+export const templateApi = {
+  getTemplates: async () => {
+    const list = await api.get<BackendTemplate[]>('/api/v1/templates')
+    return Array.isArray(list) ? list.map(normalizeTemplate) : []
+  },
+
+  getTemplate: async (id: string) => {
+    const tpl = await api.get<BackendTemplate>(`/api/v1/templates/${id}`)
+    return normalizeTemplate(tpl)
+  },
 
   getPlaceholders: (id: string) =>
     api.get<TemplatePlaceholder[]>(`/api/v1/templates/${id}/placeholders`),
 
-  createTemplate: (data: CreateTemplateInput) =>
-    api.post<Template>('/api/v1/templates', data),
+  createTemplate: async (data: CreateTemplateInput) => {
+    const payload = {
+      name: data.name,
+      description: data.description,
+      category: data.category,
+      latexCode: data.latexSource,
+      latexSource: data.latexSource,
+    }
+    const tpl = await api.post<BackendTemplate>('/api/v1/templates', payload)
+    return normalizeTemplate(tpl)
+  },
 
-  updateTemplate: (id: string, data: UpdateTemplateInput) =>
-    api.put<Template>(`/api/v1/templates/${id}`, data),
+  updateTemplate: async (id: string, data: UpdateTemplateInput) => {
+    const payload = {
+      ...(data.name !== undefined ? { name: data.name } : {}),
+      ...(data.description !== undefined ? { description: data.description } : {}),
+      ...(data.category !== undefined ? { category: data.category } : {}),
+      ...(data.latexSource !== undefined
+        ? { latexCode: data.latexSource, latexSource: data.latexSource }
+        : {}),
+    }
+    const tpl = await api.put<BackendTemplate>(`/api/v1/templates/${id}`, payload)
+    return normalizeTemplate(tpl)
+  },
 
   deleteTemplate: (id: string) =>
     api.delete<{ success: boolean; message?: string }>(`/api/v1/templates/${id}`),
 
-  duplicateTemplate: (id: string, newName?: string) =>
-    api.post<Template>(`/api/v1/templates/${id}/duplicate`, { name: newName }),
+  duplicateTemplate: async (id: string, newName?: string) => {
+    const tpl = await api.post<BackendTemplate>(`/api/v1/templates/${id}/duplicate`, { name: newName })
+    return normalizeTemplate(tpl)
+  },
 
   activateTemplate: (id: string) =>
     api.post<{ success: boolean; activeTemplateId: string }>(`/api/v1/templates/${id}/activate`),

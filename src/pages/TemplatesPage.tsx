@@ -174,11 +174,23 @@ export function TemplatesPage() {
       {isLoading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="h-96 rounded-lg border bg-card/40 animate-pulse p-4 space-y-4">
-              <div className="h-4 bg-muted rounded w-24" />
-              <div className="h-6 bg-muted rounded w-3/4" />
-              <div className="h-12 bg-muted rounded w-full" />
-              <div className="aspect-[8.5/11] bg-muted/60 rounded" />
+            <div key={i} className="rounded-lg border bg-card/40 animate-pulse p-5 space-y-4">
+              <div className="flex items-center gap-2">
+                <div className="h-5 bg-muted rounded w-20" />
+                <div className="h-5 bg-muted rounded w-24" />
+              </div>
+              <div className="h-5 bg-muted rounded w-3/4" />
+              <div className="space-y-1.5">
+                <div className="h-3 bg-muted rounded w-full" />
+                <div className="h-3 bg-muted rounded w-5/6" />
+              </div>
+              <div className="rounded-md border border-border/60 bg-muted/30 p-2">
+                <div className="aspect-[8.5/11] bg-muted/60 rounded-sm" />
+              </div>
+              <div className="grid grid-cols-2 gap-2 pt-1">
+                <div className="h-8 bg-muted rounded" />
+                <div className="h-8 bg-muted rounded" />
+              </div>
             </div>
           ))}
         </div>

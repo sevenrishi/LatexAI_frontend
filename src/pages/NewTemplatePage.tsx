@@ -16,6 +16,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { useTemplates, useCreateTemplate } from '@/features/templates/hooks/useTemplates'
+import { templateApi } from '@/features/templates/api/templateApi'
 import { lintTemplate } from '@/features/templates/utils/lintTemplate'
 import { checkPlaceholderCoverage } from '@/features/templates/utils/placeholders'
 import { toast } from 'sonner'
@@ -84,13 +85,22 @@ export function NewTemplatePage() {
   const descInputId = useId()
 
   // When selecting a base template to duplicate
-  const handleSelectBase = (tplId: string) => {
+  const handleSelectBase = async (tplId: string) => {
     setSelectedBaseId(tplId)
     const base = existingTemplates?.find((t) => t.id === tplId)
     if (base) {
       if (!name) setName(`${base.name} (Custom)`)
       if (!description) setDescription(`Customized version of ${base.name}`)
-      setLatexSource(base.latexSource)
+      if (base.latexSource) {
+        setLatexSource(base.latexSource)
+      } else {
+        try {
+          const detail = await templateApi.getTemplate(tplId)
+          if (detail.latexSource) setLatexSource(detail.latexSource)
+        } catch {
+          toast.error('Failed to load base template source')
+        }
+      }
     }
   }
 
