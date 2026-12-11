@@ -30,7 +30,7 @@ interface ResumeSampleData {
   summary?: string
   education: EducationEntry[]
   experience: ExperienceEntry[]
-  projects: ProjectEntry[]
+  projects?: ProjectEntry[]
   skills: Array<{ label: string; value: string }>
   certifications?: string[]
 }
@@ -696,7 +696,7 @@ export function TemplateThumbnailPreview({ template }: { template: Template }) {
               </div>
             )}
 
-            {sec === 'Projects' && (
+            {sec === 'Projects' && sample.projects && (
               <div className="space-y-[2px]">
                 {sample.projects.map((proj, i) => (
                   <div key={i}>
