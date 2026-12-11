@@ -427,7 +427,7 @@ export function HelpPage() {
                     Choose from battle-tested ATS single-column templates or modern academic styles. Tweak formatting in our split-view editor or export raw TeX.
                   </p>
                   <ul className="list-disc pl-4 space-y-1">
-                    <li>Real-time server-side pdflatex preview</li>
+                    <li>Real-time server-side LaTeX preview</li>
                     <li>Download 300+ DPI vector PDFs</li>
                     <li>Download raw <code className="font-mono text-[11px]">.tex</code> for Overleaf</li>
                   </ul>

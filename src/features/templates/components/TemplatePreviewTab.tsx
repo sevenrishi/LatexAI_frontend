@@ -111,7 +111,7 @@ export function TemplatePreviewTab({
         <div className="flex items-center gap-2">
           {compileResult?.success && (
             <Badge variant="outline" className="text-xs gap-1 border-emerald-500/40 text-emerald-600 dark:text-emerald-400">
-              <CheckCircle2 className="h-3 w-3" /> pdflatex OK
+              <CheckCircle2 className="h-3 w-3" /> LaTeX OK
             </Badge>
           )}
 
@@ -174,11 +174,11 @@ export function TemplatePreviewTab({
           fileName={`${templateName.toLowerCase().replace(/\s+/g, '-')}.pdf`}
           onCompileRequest={handleCompile}
           isCompiling={compileMutation.isPending}
-          emptyMessage="Click 'Compile Preview' to compile this template using pdflatex and verify visual fidelity."
+          emptyMessage="Click 'Compile Preview' to compile this template using LaTeX and verify visual fidelity."
         />
       </div>
 
-      {/* pdflatex Log Console Drawer */}
+      {/* LaTeX Log Console Drawer */}
       {compileResult?.compileLogs && (
         <div className="border rounded-lg bg-neutral-950 text-neutral-200 overflow-hidden text-xs font-mono">
           <button
@@ -187,7 +187,7 @@ export function TemplatePreviewTab({
           >
             <div className="flex items-center gap-2">
               <Terminal className="h-3.5 w-3.5 text-primary" />
-              <span>pdflatex Compile Logs</span>
+              <span>LaTeX Compile Logs</span>
             </div>
             {showLogs ? <ChevronDown className="h-3.5 w-3.5" /> : <ChevronUp className="h-3.5 w-3.5" />}
           </button>

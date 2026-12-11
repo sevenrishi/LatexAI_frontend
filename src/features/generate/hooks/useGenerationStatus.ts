@@ -7,7 +7,7 @@ const STAGE_LABELS: Record<string, string> = {
   extracting_job: 'Analyzing job description & extracting keywords...',
   tailoring_content: 'Tailoring resume content with verified facts...',
   rendering_latex: 'Rendering single-column LaTeX layout...',
-  compiling_pdf: 'Compiling PDF with pdflatex...',
+  compiling_pdf: 'Compiling LaTeX into vector PDF...',
   saving_artifacts: 'Computing ATS score & saving resume artifacts...',
   completed: 'Resume generated successfully',
   failed: 'Generation failed',

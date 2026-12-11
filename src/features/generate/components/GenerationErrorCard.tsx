@@ -25,7 +25,7 @@ export function GenerationErrorCard({
   // Map user-friendly suggestions based on error code
   let resolutionHint = 'You can retry generation or inspect the LaTeX template for syntax inconsistencies.'
   if (code === 'COMPILATION_FAILED' || code === 'TEX_SYNTAX_ERROR') {
-    resolutionHint = 'pdflatex failed during the compilation step. This usually happens if the active template has unescaped characters or missing LaTeX packages.'
+    resolutionHint = 'LaTeX compilation failed. This usually happens if the active template has unescaped characters or missing LaTeX packages.'
   } else if (code === 'RATE_LIMITED') {
     resolutionHint = 'You reached the generation rate limit. Please wait 30 seconds before retrying.'
   } else if (code === 'TIMEOUT') {

@@ -280,7 +280,7 @@ describe('Phase E/F — JD Analysis & Tailoring (Client Integration)', () => {
       })
 
       expect(screen.getByText(/Single Page Confirmed/i)).toBeInTheDocument()
-      expect(screen.getByText(/pdflatex \(TeX Live\)/i)).toBeInTheDocument()
+      expect(screen.getByText(/LaTeX \(TeX Live\)/i)).toBeInTheDocument()
 
       const reviewBtn = screen.getByRole('button', { name: /View Tailored Resume/i })
       expect(reviewBtn).toBeInTheDocument()
