@@ -58,9 +58,9 @@ export const PIPELINE_STEPS: PipelineStep[] = [
     statusKey: 'COMPILING',
     stepNumber: 4,
     title: 'Sandboxed TeX Live PDF Compilation',
-    description: 'Running pdflatex inside an isolated container with font embedding.',
+    description: 'Running LaTeX compilation inside an isolated container with font embedding.',
     subTasks: [
-      'Invoking sandboxed pdflatex compiler environment',
+      'Invoking sandboxed LaTeX compiler environment',
       'Inspecting compilation log outputs and cross-references',
       'Generating vector-rendered, ATS-parseable PDF stream',
     ],

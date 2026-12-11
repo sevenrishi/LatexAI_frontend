@@ -39,7 +39,7 @@ export function ActiveTemplateSelector({
             </Badge>
           </div>
           <p className="text-[11px] text-muted-foreground mt-0.5">
-            Strict single-column layout, pdflatex compiled, ATS-optimized placeholder architecture.
+            Strict single-column layout, LaTeX compiled, ATS-optimized placeholder architecture.
           </p>
         </div>
       </div>

@@ -171,7 +171,7 @@ export function PrivacyPage() {
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-purple-500/10 text-purple-600 dark:text-purple-400">
                   <FileCheck2 className="h-5 w-5" />
                 </div>
-                <h3 className="font-semibold text-sm text-foreground">Ephemeral pdflatex Sandboxes</h3>
+                <h3 className="font-semibold text-sm text-foreground">Ephemeral LaTeX Sandboxes</h3>
                 <p className="text-xs text-muted-foreground leading-relaxed">
                   LaTeX compile builds occur in isolated memory sandboxes. Temporary auxiliary `.aux`, `.log`, and `.out` files are wiped post-compilation.
                 </p>
@@ -371,7 +371,7 @@ export function PrivacyPage() {
               <p>We process your data strictly to deliver and improve the Kolomly service:</p>
               <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
                 <li><strong className="text-foreground">Deterministic Resume Tailoring:</strong> Aligning verified achievements in your Profile Knowledge Base with keywords present in target job descriptions.</li>
-                <li><strong className="text-foreground">LaTeX Compilation & Rendering:</strong> Converting structured JSON career schemas into TeX syntax and compiling them via server-side <code className="rounded bg-muted px-1.5 py-0.5 text-xs text-foreground font-mono">pdflatex</code> into high-resolution, vector-crisp PDF documents.</li>
+                <li><strong className="text-foreground">LaTeX Compilation &amp; Rendering:</strong> Converting structured JSON career schemas into TeX syntax and compiling them via server-side <code className="rounded bg-muted px-1.5 py-0.5 text-xs text-foreground font-mono">LaTeX</code> into high-resolution, vector-crisp PDF documents.</li>
                 <li><strong className="text-foreground">ATS Scoring & Optimization:</strong> Evaluating your resume against simulated applicant tracking system parsers to highlight missing industry skills and formatting bottlenecks.</li>
                 <li><strong className="text-foreground">Authentication & Account Management:</strong> Authenticating sessions, managing password resets, and enforcing workspace permissions.</li>
                 <li><strong className="text-foreground">Security & Anti-Abuse:</strong> Protecting our server-side LaTeX compilation infrastructure from malicious TeX macro injections, infinite compilation loops, and credential attacks.</li>

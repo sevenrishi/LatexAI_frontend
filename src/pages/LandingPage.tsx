@@ -34,7 +34,7 @@ export function LandingPage() {
       previewLines: [
         'Alex Rivera — Senior Full Stack & AI Systems Engineer',
         'EXPERIENCE: Scaled real-time streaming pipeline to 120k req/sec with Golang & Kafka',
-        'SKILLS: TypeScript, React 19, Python, Kubernetes, PostgreSQL, LaTeX pdflatex',
+        'SKILLS: TypeScript, React 19, Python, Kubernetes, PostgreSQL, LaTeX',
       ],
     },
     {
@@ -68,7 +68,7 @@ export function LandingPage() {
   const faqs = [
     {
       q: 'Why should I use LaTeX instead of Microsoft Word or Google Docs for my resume?',
-      a: 'Standard word processors generate complex layout tables, hidden text boxes, and erratic kerning that trip up ATS parsers like Workday and Greenhouse. Pure pdflatex outputs mathematically precise single-column text hierarchies with flawless character encoding that ATS parsers extract with 99.8% fidelity.',
+      a: 'Standard word processors generate complex layout tables, hidden text boxes, and erratic kerning that trip up ATS parsers like Workday and Greenhouse. Pure LaTeX outputs mathematically precise single-column text hierarchies with flawless character encoding that ATS parsers extract with 99.8% fidelity.',
     },
     {
       q: 'How does Kolomly guarantee zero hallucination?',
@@ -156,7 +156,7 @@ export function LandingPage() {
                 <div className="space-y-2 pt-2">
                   <p className="text-xs font-medium text-muted-foreground">Extracted JD Keywords Grounded:</p>
                   <div className="flex flex-wrap gap-1.5">
-                    {['Distributed Systems', 'Kubernetes Orchestration', 'Go / Golang', 'Kafka Event Streaming', '99.99% Availability', 'pdflatex'].map(
+                    {['Distributed Systems', 'Kubernetes Orchestration', 'Go / Golang', 'Kafka Event Streaming', '99.99% Availability', 'LaTeX'].map(
                       (kw) => (
                         <span
                           key={kw}
@@ -213,7 +213,7 @@ export function LandingPage() {
                 </div>
 
                 <div className="mt-4 pt-3 border-t border-border flex items-center justify-between text-xs">
-                  <span className="font-mono text-[10px] text-muted-foreground">pdflatex 3.14159265 • 1 Page Validated</span>
+                  <span className="font-mono text-[10px] text-muted-foreground">TeX Live • 1 Page Validated</span>
                   <div className="flex items-center gap-2">
                     <Badge variant="outline" className="text-[10px]">Single-Column ATS Safe</Badge>
                   </div>
@@ -243,7 +243,7 @@ export function LandingPage() {
                 <Clock className="h-7 w-7 sm:h-9 sm:w-9 text-primary" strokeWidth={2.75} />
               </div>
               <p className="mt-2 text-xs text-muted-foreground uppercase tracking-wider font-semibold">
-                pdflatex Compile Speed
+                LaTeX Compile Speed
               </p>
             </div>
             <div>
@@ -288,7 +288,7 @@ export function LandingPage() {
                 </div>
                 <h3 className="font-semibold text-lg text-foreground">Pure LaTeX Compilation</h3>
                 <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                  No HTML-to-PDF canvas rasterization. We compile native pdflatex documents with Computer Modern and TeX Gyre typography for impeccable micro-typesetting.
+                  No HTML-to-PDF canvas rasterization. We compile native LaTeX documents with Computer Modern and TeX Gyre typography for impeccable micro-typesetting.
                 </p>
               </CardContent>
             </Card>
@@ -405,7 +405,7 @@ export function LandingPage() {
               </div>
               <h3 className="font-bold text-lg mb-2">Compile & Download</h3>
               <p className="text-sm text-muted-foreground leading-relaxed flex-1">
-                The engine matches your experiences to the JD, generates optimized bullets, compiles with pdflatex, and returns your publication-grade PDF.
+                The engine matches your experiences to the JD, generates optimized bullets, compiles with LaTeX, and returns your publication-grade PDF.
               </p>
               <div className="mt-4 pt-3 border-t border-border/50 text-xs font-semibold text-primary">
                 Instant PDF & .tex source →
@@ -481,7 +481,7 @@ export function LandingPage() {
               Why Generic Resumes Fail ATS Checks
             </h2>
             <p className="mt-3 text-muted-foreground">
-              Compare a typical graphic resume with Kolomly's structured single-column pdflatex output.
+              Compare a typical graphic resume with Kolomly's structured single-column LaTeX output.
             </p>
           </div>
 
@@ -520,7 +520,7 @@ export function LandingPage() {
             <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-6 space-y-4">
               <div className="flex items-center justify-between border-b border-emerald-500/20 pb-3">
                 <span className="font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5 text-sm">
-                  <Check className="h-4 w-4" /> Kolomly Pure pdflatex
+                  <Check className="h-4 w-4" /> Kolomly Pure LaTeX
                 </span>
                 <Badge variant="success" className="text-xs">
                   98% ATS Score

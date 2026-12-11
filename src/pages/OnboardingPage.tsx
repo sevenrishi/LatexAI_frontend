@@ -603,7 +603,7 @@ export function OnboardingPage() {
             </div>
             <CardTitle className="text-2xl font-bold tracking-tight">Choose your primary template</CardTitle>
             <CardDescription>
-              All templates compile directly via pdflatex and pass Workday, Taleo, and Greenhouse parsers.
+              All templates compile directly via LaTeX and pass Workday, Taleo, and Greenhouse parsers.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
@@ -633,7 +633,7 @@ export function OnboardingPage() {
                     </div>
 
                     <div className="mt-3 pt-2 border-t border-border/40 flex items-center justify-between text-xs">
-                      <span className="text-[11px] text-muted-foreground font-mono">pdflatex single-col</span>
+                      <span className="text-[11px] text-muted-foreground font-mono">LaTeX single-col</span>
                       {isSelected ? (
                         <span className="font-bold text-primary flex items-center gap-1 text-[11px]">
                           <Check className="h-3.5 w-3.5" /> Selected

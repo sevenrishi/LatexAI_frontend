@@ -21,7 +21,7 @@ export const ROTATING_TIPS: TipItem[] = [
   {
     id: 2,
     title: 'Vector-Rendered LaTeX Text',
-    text: 'Unlike HTML-to-PDF or Word exports, pdflatex produces pure vector-embedded fonts that enterprise ATS parsers index with 99.8% text extractability.',
+    text: 'Unlike HTML-to-PDF or Word exports, LaTeX produces pure vector-embedded fonts that enterprise ATS parsers index with 99.8% text extractability.',
     tag: 'ATS Parsing',
     icon: FileText,
   },

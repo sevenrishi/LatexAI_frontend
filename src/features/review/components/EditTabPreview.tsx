@@ -41,7 +41,7 @@ export function EditTabPreview({
             </div>
             <p className="text-muted-foreground leading-relaxed text-[11px]">
               Structured input fields for your summary, work experience bullets, skills categories, and projects.
-              Saving edits automatically queues a sandboxed `pdflatex` compilation step to refresh your PDF.
+              Saving edits automatically queues a sandboxed LaTeX compilation step to refresh your PDF.
             </p>
             {onMarkEdited && !isOutOfDate && (
               <div className="pt-2">

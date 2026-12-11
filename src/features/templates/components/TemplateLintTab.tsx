@@ -88,7 +88,7 @@ export function TemplateLintTab({ latexSource, onJumpToLine }: TemplateLintTabPr
                 : `${errorCount} Critical Error${errorCount > 1 ? 's' : ''} Found`}
             </h3>
             <p className="text-xs text-muted-foreground mt-0.5">
-              Client-side linter enforces sandboxed pdflatex constraints and blocks unsafe shell primitives.
+              Client-side linter enforces sandboxed LaTeX constraints and blocks unsafe shell primitives.
             </p>
           </div>
         </div>

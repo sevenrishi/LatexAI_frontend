@@ -226,7 +226,7 @@ export function GenerationProgressPage() {
                   </div>
                   <div className="p-3 rounded-lg bg-background border border-border/80">
                     <span className="text-muted-foreground block text-[11px]">LaTeX Engine</span>
-                    <span className="font-semibold text-foreground">pdflatex (TeX Live)</span>
+                    <span className="font-semibold text-foreground">LaTeX (TeX Live)</span>
                   </div>
                   <div className="p-3 rounded-lg bg-background border border-border/80">
                     <span className="text-muted-foreground block text-[11px]">Traceability</span>
@@ -317,7 +317,7 @@ export function GenerationProgressPage() {
               </div>
               <div className="flex items-start gap-2">
                 <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500 shrink-0 mt-0.5" />
-                <span>Sandboxed pdflatex compilation isolation</span>
+                <span>Sandboxed LaTeX compilation isolation</span>
               </div>
             </CardContent>
           </Card>

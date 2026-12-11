@@ -8,15 +8,23 @@ import { useAuthStore } from '@/store/authStore'
 import { dashboardApi } from '@/features/dashboard/api/dashboardApi'
 import { profileApi } from '@/features/profile/api/profileApi'
 import { generateApi } from '@/features/generate/api/generateApi'
+import { useTemplates } from '@/features/templates/hooks/useTemplates'
 import { toast } from 'sonner'
 import { Wand2, FileText, ArrowRight, UserCheck, CheckCircle2, Download, Layers, Clock, Briefcase, ShieldCheck, FileCode, FilePlus2 } from 'lucide-react'
 
 const TEMPLATE_INFO: Record<string, { name: string; layout: string; engine: string }> = {
-  tpl_default_swe: { name: 'SWE Modern', layout: 'Single Column', engine: 'pdflatex 3.14' },
-  tpl_academic: { name: 'Academic & Research', layout: 'Two Column', engine: 'pdflatex 3.14' },
-  tpl_executive: { name: 'Executive & Manager', layout: 'Modern Header', engine: 'xelatex 2026' },
-  tpl_compact: { name: 'Compact Technical', layout: 'Dense Layout', engine: 'pdflatex 3.14' },
-  tpl_classic: { name: 'Classic Standard', layout: 'Single Column', engine: 'pdflatex 3.14' },
+  tpl_default_swe: { name: 'Standard ATS Single Column', layout: 'Single Column', engine: 'LaTeX Engine' },
+  tpl_minimal_tech: { name: 'Minimalist Tech Modern', layout: 'Single Column', engine: 'LaTeX Engine' },
+  tpl_harvard_classic: { name: 'Harvard Classic ATS', layout: 'Single Column', engine: 'LaTeX Engine' },
+  tpl_wso_finance: { name: 'Wall Street & Quant (WSO)', layout: 'Single Column', engine: 'LaTeX Engine' },
+  tpl_academic_cv: { name: 'Academic & Research CV', layout: 'Single Column', engine: 'LaTeX Engine' },
+  tpl_awesome_modern: { name: 'Awesome-CV Modern', layout: 'Single Column', engine: 'LaTeX Engine' },
+  tpl_deedy_compact: { name: 'Deedy High-Density Tech', layout: 'Single Column', engine: 'LaTeX Engine' },
+  tpl_executive_lead: { name: 'Executive & Leadership Brief', layout: 'Single Column', engine: 'LaTeX Engine' },
+  tpl_academic: { name: 'Academic & Research', layout: 'Single Column', engine: 'LaTeX Engine' },
+  tpl_executive: { name: 'Executive & Manager', layout: 'Modern Header', engine: 'LaTeX Engine' },
+  tpl_compact: { name: 'Compact Technical', layout: 'Dense Layout', engine: 'LaTeX Engine' },
+  tpl_classic: { name: 'Classic Standard', layout: 'Single Column', engine: 'LaTeX Engine' },
 }
 
 export function DashboardPage() {
@@ -35,6 +43,8 @@ export function DashboardPage() {
     staleTime: 30000,
     meta: { suppressToast: true },
   })
+
+  const { data: templates } = useTemplates()
 
   // Dynamic greeting based on current local hour
   const greeting = useMemo(() => {
@@ -73,27 +83,42 @@ export function DashboardPage() {
   const averageAtsScore =
     dashboardData?.overview?.averageAtsScore ?? dashboardData?.averageAtsScore ?? null
 
-  const activeTemplateKey = profile?.activeTemplateId || 'tpl_default_swe'
-  const activeTemplate = TEMPLATE_INFO[activeTemplateKey] || {
-    name: activeTemplateKey,
-    layout: 'Single Column',
-    engine: 'pdflatex 3.14',
+  const activeTemplateRecord = useMemo(
+    () =>
+      templates?.find((t) => t.isActive) ||
+      templates?.find((t) => t.id === (profile?.activeTemplateId || 'tpl_default_swe')),
+    [templates, profile?.activeTemplateId]
+  )
+
+  const activeTemplateKey = activeTemplateRecord?.id || profile?.activeTemplateId || 'tpl_default_swe'
+  const fallbackInfo = TEMPLATE_INFO[activeTemplateKey]
+  const activeTemplate = {
+    name: activeTemplateRecord?.name || fallbackInfo?.name || activeTemplateKey,
+    layout: fallbackInfo?.layout || 'Single Column',
+    engine: fallbackInfo?.engine || 'LaTeX Engine',
   }
 
   const recentResumes = useMemo(() => {
     if (dashboardData?.recentResumes && dashboardData.recentResumes.length > 0) {
-      return dashboardData.recentResumes.map((r) => ({
-        id: r.id,
-        role: r.jobTitle || 'Tailored Role',
-        company: r.company || 'Company',
-        date: new Date(r.createdAt).toLocaleDateString(),
-        score: r.atsScore ?? null,
-        template: TEMPLATE_INFO[r.templateId || '']?.name || r.templateId || 'SWE Modern',
-        status: r.status,
-      }))
+      return dashboardData.recentResumes.map((r) => {
+        const matchedTpl = templates?.find((t) => t.id === r.templateId)
+        return {
+          id: r.id,
+          role: r.jobTitle || 'Tailored Role',
+          company: r.company || 'Company',
+          date: new Date(r.createdAt).toLocaleDateString(),
+          score: r.atsScore ?? null,
+          template:
+            matchedTpl?.name ||
+            TEMPLATE_INFO[r.templateId || '']?.name ||
+            r.templateId ||
+            'Standard ATS Single Column',
+          status: r.status,
+        }
+      })
     }
     return []
-  }, [dashboardData])
+  }, [dashboardData, templates])
 
   const handleQuickDownload = async (id: string, company: string) => {
     try {
