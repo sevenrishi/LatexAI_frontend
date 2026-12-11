@@ -2,6 +2,35 @@ import { useState, useEffect, useRef, useCallback } from 'react'
 import { generateApi } from '../api/generateApi'
 import type { GenerationStatus, GenerationStatusResponse, GenerationStatusError } from '@/types/generation'
 
+const STAGE_LABELS: Record<string, string> = {
+  queued: 'Queued and initializing pipeline...',
+  extracting_job: 'Analyzing job description & extracting keywords...',
+  tailoring_content: 'Tailoring resume content with verified facts...',
+  rendering_latex: 'Rendering single-column LaTeX layout...',
+  compiling_pdf: 'Compiling PDF with pdflatex...',
+  saving_artifacts: 'Computing ATS score & saving resume artifacts...',
+  completed: 'Resume generated successfully',
+  failed: 'Generation failed',
+  cancelled: 'Generation cancelled',
+}
+
+function formatGenerationStage(rawStage?: string): string | undefined {
+  if (!rawStage) return undefined
+  const normalized = rawStage.trim().toLowerCase()
+  if (STAGE_LABELS[normalized]) {
+    return STAGE_LABELS[normalized]
+  }
+  // Convert any other snake_case token into a readable label
+  if (!rawStage.includes(' ') && rawStage.includes('_')) {
+    const words = rawStage
+      .split('_')
+      .filter(Boolean)
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+    return `${words.join(' ')}...`
+  }
+  return rawStage
+}
+
 export interface UseGenerationStatusOptions {
   /** Initial polling interval in milliseconds. Defaults to 1500ms */
   initialInterval?: number
@@ -128,7 +157,7 @@ export function useGenerationStatus(
           ? 'Generation failed'
           : normalizedStatus === 'COMPLETED'
             ? 'Resume generated successfully'
-            : rawStage
+            : formatGenerationStage(rawStage)
 
       // Normalize error details
       const rawErrorMessage =
